@@ -1045,7 +1045,7 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   <div class="ph-bottom"><button class="ph-search" id="phSearch"><span id="phSearchIc"></span>Rechercher</button><div class="ph-dots" id="phDots"></div><div class="ph-dock" id="phDock"></div></div>
 </section>
 
-<div class="lock" id="lock">
+<div class="lock out" id="lock">
   <div class="bg" id="lockBg"></div>
   <div class="date" id="ldate"></div>
   <div class="time" id="ltime"></div>
@@ -2476,9 +2476,10 @@ setWall(wallIdx);
 layoutDesk();
 updateMenubar(); markDock();
 tick(); setInterval(tick, 10000);
-let seen = false; try { seen = sessionStorage.getItem('ttp-dock-seen') === '1'; } catch (e) {}
-if (seen || new URLSearchParams(location.search).has('nolock')) { lock.classList.add('out'); }
-else typeTagline();
+// Plus d'écran verrouillé à l'arrivée (demande de Marc, 2026-12-02) : on arrive directement sur le
+// bureau / l'écran d'accueil. L'écran verrouillé reste accessible par le menu (Verrouiller l'écran).
+store.set('ttp-unlocked', '1');
+if (!isPhone() && !store.get('ttp-notif-seen')) setTimeout(() => { notify('Bienvenue chez TTP Creators', 'Marque ou créateur ? Choisissez votre porte d’entrée en bas de l’écran.', () => openWin('marque')); }, 700);
 const ANCRES = { contact: 'contact', services: 'services', method: 'methode', methode: 'methode', roster: 'loc:talents', talents: 'loc:talents', marques: 'loc:marques', clients: 'loc:marques', resultats: 'resultats', stats: 'resultats', story: 'histoire', histoire: 'histoire', about: 'histoire', rejoindre: 'rejoindre', calendrier: 'agenda' };
 const ouvrirAncre = () => { const a = ANCRES[location.hash.slice(1).toLowerCase()]; if (a) { clearTimeout(typing); unlock(); openWin(a); } };
 ouvrirAncre();

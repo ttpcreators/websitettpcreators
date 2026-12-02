@@ -56,8 +56,9 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   les plus suivis), Marques (blanc cassé, 3 vrais logos), Documents (bordeaux, fiches PDF/TXT/tableur) :
   le contenu dépasse du dossier + pastilles devant (`folderHTML()`). Sur le bureau de l'ordinateur à la
   place des dossiers bleus, et en widget « Dossiers » sur la page 1 de l'iPhone.
-- **Parcours marque / créateur** (2026-11-27, pour que n'importe qui comprenne) : écran verrouillé avec la
-  phrase « L'agence des créateurs sport & lifestyle » et un bouton **Entrer** ; widget Agence (iPhone) et
+- **Pas d'écran verrouillé à l'arrivée** (Marc, 2026-12-02) : on arrive directement sur le bureau / l'écran
+  d'accueil (`#lock` a la classe `out` dès le HTML ; il reste dans le menu « Verrouiller l'écran »).
+- **Parcours marque / créateur** (2026-11-27, pour que n'importe qui comprenne) : widget Agence (iPhone) et
   widget du bureau (ordinateur, `.dw`) avec **Je suis une marque** / **Je suis créateur**, qui ouvrent les
   fenêtres `marque` et `createur` (3 étapes + boutons : voir les créateurs, roster PDF, proposer une collab /
   candidater, services, méthode). « Rejoindre » s'appelle **Candidater**. Page 1 iPhone : Calendrier,
