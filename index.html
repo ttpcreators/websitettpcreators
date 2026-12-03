@@ -932,8 +932,22 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   .ag-h img{width:20px;height:20px}
   .iw-folds .fold{--fw:min(21vw,88px);margin-bottom:4px}
   .iw-folds .fb b{font-size:12px}
+  /* Calendrier et Résultats tiennent dans le widget raccourci (bug Safari / navigateur d'Instagram, 2026-12-03) */
+  .iw-next{padding:10px 15px 9px;gap:6px}
+  .iw-next .cal-ev:nth-of-type(n+3){display:none}
+  .iw-next{justify-content:center}
+  .iw-stocks{gap:3px;padding:8px 15px}
+  .st-l b{font-size:13.5px}
+  .st-l small{font-size:10.5px}
+  .st-v{padding:3px 7px}
 }
 @media (max-width:720px) and (max-height:700px){
+  .iw-next{padding:9px 14px 8px;gap:5px}
+  .iw-next .cal-ev{font-size:12.5px}
+  .iw-next .cal-ev small{font-size:11px}
+  .iw-stocks{gap:5px;padding:8px 15px}
+  .st-l small{display:none}
+  .st-l b{font-size:13.5px}
   .phone{padding-top:48px}
   .ph-page{row-gap:8px}
   .iw-wrap.med .iw{height:calc(2*var(--ic) + var(--hg) - 44px)}
