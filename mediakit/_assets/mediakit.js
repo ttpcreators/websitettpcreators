@@ -114,7 +114,8 @@
       photos: mk.photos || {},
       // Captures d'insights (6 max) saisies dans l'app — section masquée si vide.
       statsShots: (arr(mk.statsShots) || []).filter(Boolean).slice(0, 6),
-      rates: mk.hideRates ? [] : (arr(mk.rates) || []).filter(function (r) { return r && has(r.label) && has(r.price); }),
+      // Tarifs jamais publiés (décision de Marc, 5 déc. 2026), même si la fiche ne les masque pas.
+      rates: [],
       ratesNote: has(mk.ratesNote) ? mk.ratesNote : RATES_NOTE,
     };
   }

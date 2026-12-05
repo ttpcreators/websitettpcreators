@@ -157,7 +157,8 @@
       brands: (arr(mk.brands) || []).filter(function (b) { return b && has(b.name); }),
       photos: mk.photos || {},
       statsShots: (arr(mk.statsShots) || []).filter(Boolean),
-      rates: mk.hideRates ? [] : (arr(mk.rates) || []).filter(function (r) { return r && has(r.label) && has(r.price); }),
+      // Tarifs jamais publiés (décision de Marc, 5 déc. 2026), même si la fiche ne les masque pas.
+      rates: [],
       ratesNote: EN ? (has(mk.ratesNoteEn) ? mk.ratesNoteEn : RATES_NOTE) : (has(mk.ratesNote) ? mk.ratesNote : RATES_NOTE),
     };
   }
