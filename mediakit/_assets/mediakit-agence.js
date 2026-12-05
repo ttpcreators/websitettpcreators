@@ -89,17 +89,10 @@
     };
   }
 
-  // Plus petit prix numérique de la grille tarifaire (sauf si masquée) → « à partir de ».
-  function minPrice(mk) {
-    if (!mk || mk.hideRates || !Array.isArray(mk.rates)) return 0;
-    var best = 0;
-    mk.rates.forEach(function (r) {
-      var s = String((r && r.price) || "").replace(/[\s\u202f\u00a0]/g, "");
-      if (!/^[\d.,]+(€|eur)?(ht)?$/i.test(s)) return;
-      var n = num(s.replace(/(€|eur)?(ht)?$/i, ""));
-      if (n > 0 && (!best || n < best)) best = n;
-    });
-    return best;
+  // Tarifs jamais publiés (décision de Marc, 5 déc. 2026) : pas de « à partir de », même
+  // si la fiche ne masque pas sa grille.
+  function minPrice() {
+    return 0;
   }
   // Critères du tableau comparatif — MÊME liste (clés + ordre) que CASTING_CRITERIA
   // dans l'app (MediakitEditor.tsx). Valeur "oui" = coche, autre texte = précision.

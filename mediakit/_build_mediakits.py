@@ -199,7 +199,7 @@ def static_kit(c, slug, title, lang="fr"):
     brands = [b.get("name").strip() for b in (mk.get("brands") or []) if isinstance(b, dict) and str(b.get("name") or "").strip()]
     if brands:
         out.append("<h2>%s</h2><p>%s</p>" % ("Partner brands" if en else "Marques partenaires", esc(", ".join(brands))))
-    rates = [] if mk.get("hideRates") else [r for r in (mk.get("rates") or []) if isinstance(r, dict) and str(r.get("label") or "").strip() and str(r.get("price") or "").strip()]
+    rates = []  # Tarifs jamais publiés (décision de Marc, 5 déc. 2026), même sans hideRates.
     if rates:
         out.append("<h2>%s</h2><ul>%s</ul>" % ("Indicative rates" if en else "Tarifs indicatifs",
                    "".join("<li>%s : %s</li>" % (esc(r["label"]), esc(_price(r["price"], en))) for r in rates)))
@@ -284,6 +284,9 @@ PILLARS = [
 ]
 
 
+RATE_KEYS = ("rates", "ratesNote", "ratesNoteEn", "hideRates")
+
+
 def fetch_creators():
     url = SB_URL + "/rest/v1/public_mediakit?select=name,handle,niche,platform,photo_url,mediakit,sort_order&order=sort_order"
     req = urllib.request.Request(url, headers={"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY})
@@ -300,6 +303,10 @@ def fetch_creators():
             except ValueError:
                 mk = None
         c["mediakit"] = mk if isinstance(mk, dict) else {}
+        # Tarifs jamais publiés (décision de Marc, 5 déc. 2026) : retirés avant toute page,
+        # même des données cachées dans le code source.
+        for k in RATE_KEYS:
+            c["mediakit"].pop(k, None)
     return rows
 
 
