@@ -62,6 +62,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-cover .figs { margin-top: auto; padding-top: 2.4cqw; display: flex; gap: 3.2cqw; }
 .p-cover .figs div { font-size: .95cqw; color: var(--grey); line-height: 1.35; max-width: 14ch; }
 .p-cover .figs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6cqw; color: var(--ink); line-height: 1; margin-bottom: .45cqw; white-space: nowrap; }
+/* Bio longue : la couverture se resserre (--k, posé par fitCover) pour que les chiffres restent
+ * dans la page, à la même hauteur que sur les autres kits. Rien sur téléphone : la page s'allonge. */
+@media print, (min-width: 760.02px) {
+  .p-cover.serre .name { font-size: calc(9.6cqw * var(--k)); }
+  .p-cover.serre .meta { margin-top: calc(1.8cqw * var(--k)); }
+  .p-cover.serre .bio { margin-top: calc(2.2cqw * var(--k)); max-width: 48ch; font-size: calc(1.62cqw * var(--b)); }
+  .p-cover.serre .bio p { font-size: 1em; }
+}
 
 /* ── 2 · Plateformes ──────────────────────────────────────────────────────── */
 .p-plat { display: grid; grid-template-columns: 1fr 1fr; }
