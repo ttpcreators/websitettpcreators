@@ -80,6 +80,10 @@ def render(url_path, out_file, label):
     cmd = [
         CHROME, "--headless", "--disable-gpu", "--no-sandbox",
         "--hide-scrollbars", "--no-pdf-header-footer",
+        # 1328 px de fenêtre = page de 1280 px, la largeur exacte du PDF (338.67 mm) : la couverture
+        # est ajustée (fitCover) à la taille imprimée. En 800 px, les lettres n'ont pas les mêmes
+        # largeurs sous Linux et l'ajustement se trompait.
+        "--window-size=1328,900", "--font-render-hinting=none",
         "--virtual-time-budget=15000",
         "--print-to-pdf=" + out_file, url,
     ]
