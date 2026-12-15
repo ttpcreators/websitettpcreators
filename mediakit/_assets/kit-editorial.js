@@ -346,6 +346,28 @@
     while (size > 56 && n.scrollWidth > n.clientWidth + 1) { size -= 4; n.style.fontSize = size + "px"; }
   }
 
+  // Bio longue : sans ça, elle pousse les chiffres contre le bord de la page, ou dehors. On élargit
+  // la bio, puis on réduit le nom (jusqu'à 68 %) et la bio (jusqu'à 82 %) tant que ça ne tient pas.
+  function fitCover() {
+    var c = kit.querySelector(".p-cover");
+    if (!c) return;
+    c.classList.remove("serre");
+    if (window.matchMedia && window.matchMedia("screen and (max-width: 760px)").matches) return;
+    var txt = c.querySelector(".txt"), name = c.querySelector(".name"), kicker = c.querySelector(".kicker");
+    function fits() {
+      var w = c.clientWidth, last = txt.lastElementChild.getBoundingClientRect().bottom;
+      return last <= c.getBoundingClientRect().bottom - w * 0.039 &&
+        name.getBoundingClientRect().top >= kicker.getBoundingClientRect().bottom + w * 0.014;
+    }
+    if (!c.clientWidth || fits()) return;
+    c.classList.add("serre");
+    for (var k = 100; k >= 68; k -= 2) {
+      c.style.setProperty("--k", k / 100);
+      c.style.setProperty("--b", Math.max(k, 82) / 100);
+      if (fits()) return;
+    }
+  }
+
   var kit = document.getElementById("kit"), bar = document.getElementById("progress");
   function paint(data) {
     if (OG) {
@@ -355,6 +377,8 @@
       return;
     }
     kit.innerHTML = build(data);
+    fitCover();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCover);
     if (data.name) document.title = data.name + " · Media kit TTP Creators";
   }
   function onScroll() {
@@ -362,7 +386,7 @@
     if (bar) bar.style.width = (h > 0 ? (top / h) * 100 : 0) + "%";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  window.addEventListener("resize", function () { onScroll(); if (!OG) fitCover(); });
 
   // 1) Rendu immédiat depuis la donnée bakée (PDF déterministe en CI).
   var baked = window.MK || {};
