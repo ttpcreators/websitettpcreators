@@ -387,6 +387,7 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { onScroll(); if (!OG) fitCover(); });
+  window.addEventListener("load", function () { if (!OG) fitCover(); });
 
   // 1) Rendu immédiat depuis la donnée bakée (PDF déterministe en CI).
   var baked = window.MK || {};
