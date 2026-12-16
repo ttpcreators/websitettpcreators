@@ -265,3 +265,8 @@ html.og .pdf-btn, html.og .progress, html.og .lang-switch { display: none !impor
 
 /* Version texte pour les robots sans JavaScript (remplacée par le rendu JS, jamais affichée) */
 .kit-static { display: none; }
+
+/* Lien « Confidentialité » (compteur anonyme) : à l'écran seulement, jamais dans le PDF. */
+.conf { display: block; }
+.conf a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+@media print { .conf { display: none; } }

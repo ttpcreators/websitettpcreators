@@ -404,6 +404,7 @@ def shell(c, slug, lang="fr"):
 <script>window.MK = {baked};</script>
 <script src="{up}../_assets/mk-i18n.js"></script>
 <script src="{up}../_assets/kit-editorial.js"></script>
+<script src="{up}../_assets/ouvertures.js" defer></script>
 </body>
 </html>
 """.format(lang="en" if en else "fr", theme=kit_theme_attr(mk.get("theme")), title=esc(title), desc=esc(desc),
@@ -455,6 +456,7 @@ def ugc_shell(c, slug):
 </a>
 <script>window.MK = {baked};</script>
 <script src="../../_assets/mediakit-ugc.js"></script>
+<script src="../../_assets/ouvertures.js" defer></script>
 </body>
 </html>
 """.format(theme=theme_attr(mk.get("theme")), title=esc(title), desc=esc(desc), canonical=canonical, og=og, baked=baked, build=BUILD)

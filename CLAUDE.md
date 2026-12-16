@@ -219,6 +219,13 @@ DottedGlobe (wireframe-dotted-globe), AiLoader.
   `:root[data-mk-theme="…"]` de `mediakit.css` (tokens uniquement, + `--canvas`,
   `--d1…--d6` pour l'anneau). L'attribut est baké sur `<html>` par `_build_mediakits.py` (PDF CI) puis
   ré-appliqué par les JS ; `?theme=<nom>` = aperçu. Toute couleur ajoutée doit passer par un token.
+- **Compteur anonyme des ouvertures** (2026-12-16, choix de Marc) : `mediakit/_assets/ouvertures.js`, sur
+  les kits créateurs (français, anglais, UGC). Après 5 s de page regardée, la base ajoute 1 au jour en
+  cours pour ce créateur (fonction SQL `mediakit_ouverture`, dépôt de l'app). Non comptés : visites depuis
+  l'app (`?interne=1`, retiré de l'adresse), aperçus, robots, rendu des PDF, « ne pas me suivre ». **Ne
+  jamais y ajouter d'information sur le visiteur ni de lien propre à une marque** : il faudrait alors son
+  accord (CNIL). Information : `/confidentialite/#ouvertures`, lien « Confidentialité » en bas de la
+  page Contact, à l'écran seulement.
 - **Version anglaise des media kits** (depuis 2026-10-07) : chaque kit existe aussi en anglais à
   `/mediakit/<slug>/en/` (deck agence : `/mediakit/agence/en/`), généré par `_build_mediakits.py`
   (`<html lang="en">`, hreflang, sélecteur FR / EN en bas à gauche, PDF + carte d'aperçu propres).

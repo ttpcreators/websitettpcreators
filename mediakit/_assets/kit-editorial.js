@@ -314,7 +314,7 @@
       '<div><span>' + L("E-mail", "Email") + '</span><a href="mailto:partnerships@ttpcreators.pro">partnerships@ttpcreators.pro</a></div>' +
       '<div><span>' + L("Téléphone", "Phone") + '</span><a class="tnum" href="tel:+33766259803">' + L("07 66 25 98 03", "+33 7 66 25 98 03") + "</a></div>" +
       '<div><span>Instagram</span><a href="https://instagram.com/ttpcreators" target="_blank" rel="noreferrer">@ttpcreators</a></div></div>' +
-      '<div class="foot"><span>TTP Creators · Talent management · ' + L("Lyon et Genève", "Lyon & Geneva") + "</span><span>Media kit " + esc(data.name) + ' · <span class="js-month">' + monthFR() + "</span></span></div></div>" +
+      '<div class="foot"><span>TTP Creators · Talent management · ' + L("Lyon et Genève", "Lyon & Geneva") + '<span class="conf"><a href="/confidentialite/#' + L("ouvertures", "openings") + '">' + L("Confidentialité", "Privacy") + "</a></span></span><span>Media kit " + esc(data.name) + ' · <span class="js-month">' + monthFR() + "</span></span></div></div>" +
       '<div class="ph" role="img" aria-label="' + esc(data.name) + '"' + bg(data.photos.contact || data.photos.hero || data.photoUrl) + "></div></section>";
   }
 

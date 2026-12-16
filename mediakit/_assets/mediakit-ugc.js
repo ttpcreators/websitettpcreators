@@ -136,7 +136,7 @@
       '<div data-reveal><p class="eyebrow">Contact</p><h2 class="display u-contact-title">Travaillons<br>ensemble</h2></div>' +
       '<div class="u-contact-meta" data-reveal>' + meta + "</div>" +
       '<a class="u-send" data-reveal href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Collab UGC — " + firstName(x.name)) + '">Me contacter</a>' +
-      '<div class="u-footer">TTP Creators · Trust the Process · ttpcreators.pro</div></section>';
+      '<div class="u-footer">TTP Creators · Trust the Process · ttpcreators.pro<span class="conf"> · <a href="/confidentialite/#ouvertures">Confidentialité</a></span></div></section>';
   }
 
   function build(x) {
