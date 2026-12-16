@@ -114,3 +114,7 @@ html.js .u-slide [data-reveal].in { opacity: 1; transform: none; }
   /* 16:9 paysage — même format que les autres media kits (cf. _render_pdfs.py). */
   @page { size: 338.67mm 190.5mm; margin: 0; }
 }
+
+/* Lien « Confidentialité » (compteur anonyme) : à l'écran seulement, jamais dans le PDF. */
+.conf a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+@media print { .conf { display: none; } }
