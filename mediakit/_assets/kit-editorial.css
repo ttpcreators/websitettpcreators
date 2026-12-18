@@ -114,6 +114,33 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-shots .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; box-shadow: 0 0 0 1px var(--soft); }
 .p-shots figcaption { font-size: .9cqw; color: var(--grey); letter-spacing: .02em; }
 
+/* ── 4 bis · Ses comptes : aperçu de profil et derniers posts ─────────────── */
+.p-accounts { padding: 4.4cqw 4.6cqw 3.2cqw; display: grid; grid-template-rows: auto 1fr; }
+.p-accounts header { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; margin-bottom: 2.4cqw; }
+.p-accounts header h3 { font-family: var(--serif); font-weight: 400; font-size: 4.6cqw; line-height: 1; }
+.p-accounts header h3 i { color: var(--accent); }
+.accs { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; min-height: 0; align-content: start; }
+.acc { min-width: 0; display: flex; flex-direction: column; gap: 1.4cqw; }
+.acc-head { display: flex; align-items: center; gap: 1.2cqw; padding-bottom: 1.2cqw; border-bottom: 1px solid var(--soft); }
+.acc-av { width: 3.6cqw; height: 3.6cqw; border-radius: 50%; flex: none; background-position: 50% 30%; }
+.acc-id { min-width: 0; }
+.acc-id h4 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.9cqw; line-height: 1; }
+.acc-id a { display: block; margin-top: .35cqw; font-size: 1cqw; color: var(--grey); text-decoration: none; letter-spacing: .02em; }
+.acc-figs { margin-left: auto; display: flex; gap: 2.2cqw; }
+.acc-figs div { font-size: .85cqw; color: var(--grey); line-height: 1.2; text-align: right; }
+.acc-figs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.2cqw; color: var(--ink); line-height: 1; margin-bottom: .2cqw; }
+.acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45cqw; }
+.acc-post { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--soft); }
+.acc-post img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acc-views { position: absolute; left: .5cqw; bottom: .5cqw; padding: .2cqw .5cqw; font-size: .8cqw; color: #fff; background: rgba(11, 11, 13, .72); }
+.p-accounts.solo .accs { grid-template-columns: 1fr; }
+.p-accounts.solo .acc-grid { grid-template-columns: repeat(6, 1fr); }
+.p-accounts.solo .acc-post { aspect-ratio: 9 / 16; } /* format des reels : remplit la page */
+.p-accounts.solo .acc-head { padding-bottom: 1.8cqw; }
+.p-accounts.solo .acc-av { width: 5cqw; height: 5cqw; }
+.p-accounts.solo .acc-id h4 { font-size: 2.6cqw; }
+.p-accounts.solo .acc-figs b { font-size: 3.2cqw; }
+
 /* ── 5 · Marques et tarifs ────────────────────────────────────────────────── */
 .p-brands { display: grid; grid-template-columns: 1.25fr 1fr; }
 .p-brands.one { grid-template-columns: 1fr; }
@@ -264,6 +291,20 @@ h1, h2, h3, h4, p { margin: 0; }
 .pg-mails a:first-child { color: var(--ink); }
 .pg-mails a:hover { text-decoration: underline; text-underline-offset: .25em; }
 @media screen and (max-width: 760px) {
+  .p-accounts { padding: 28px 22px 30px; }
+  .p-accounts header { flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .p-accounts header h3 { font-size: 38px; }
+  .accs, .p-accounts.solo .accs { grid-template-columns: 1fr; gap: 30px; }
+  .acc { gap: 12px; }
+  .acc-head { gap: 12px; padding-bottom: 12px; }
+  .acc-av, .p-accounts.solo .acc-av { width: 44px; height: 44px; }
+  .acc-id h4, .p-accounts.solo .acc-id h4 { font-size: 22px; }
+  .acc-id a { font-size: 13px; margin-top: 4px; }
+  .acc-figs { gap: 16px; }
+  .acc-figs div { font-size: 11px; }
+  .acc-figs b, .p-accounts.solo .acc-figs b { font-size: 22px; }
+  .acc-grid, .p-accounts.solo .acc-grid { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .acc-views { font-size: 11px; padding: 2px 6px; left: 6px; bottom: 6px; }
   .p-brands.list { grid-template-columns: 1fr; }
   .p-brands.list .l { border-right: 0; padding-bottom: 8px; }
   .p-brands.list .l h3 { font-size: 34px; margin-top: 16px; }
