@@ -95,7 +95,7 @@
 .p-contact.one .txt { max-width: 62%; }
 
 /* ── Téléphone : pages empilées, tailles fixes lisibles ───────────────────── */
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 760px) and (orientation: portrait) {
   .p-agcover, .p-intro, .p-talent, .p-concept { grid-template-columns: 1fr; }
   .p-agcover .txt { padding: 28px 22px 30px; }
   .p-agcover .name { font-size: 68px; margin-top: 22px; }
