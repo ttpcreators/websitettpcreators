@@ -92,13 +92,30 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-aud { padding: 4.4cqw 4.6cqw 4cqw; display: grid; grid-template-rows: auto 1fr; }
 .p-aud header { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; margin-bottom: 3.2cqw; }
 .p-aud header h3 { font-family: var(--serif); font-weight: 400; font-size: 4.6cqw; line-height: 1; }
-.p-aud header h3 i { color: var(--grey); }
-.p-aud .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 4.4cqw; align-items: start; }
+.p-aud header h3 i { color: var(--accent); }
+.p-aud .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 5cqw; align-items: start; align-self: center; padding-bottom: 2cqw; }
 .p-aud h4 { margin: 0 0 1cqw; font-size: .86cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--grey); font-weight: 500; }
 .p-aud .gap { margin-top: 3.4cqw; }
 .row { display: flex; align-items: baseline; gap: .8cqw; font-size: 1.5cqw; padding: .8cqw 0; }
 .row .lead { flex: 1; border-bottom: 1px dotted var(--lead); transform: translateY(-.35cqw); min-width: 1cqw; }
 .row b { font-family: var(--serif); font-weight: 400; font-size: 2.4cqw; white-space: nowrap; }
+/* Audience en barres : piste grise, barre en encre, la plus grande part en bordeaux. */
+.bars { display: flex; flex-direction: column; gap: 2cqw; }
+.brow .bl { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; font-size: 1.45cqw; }
+.brow .bl b { font-family: var(--serif); font-weight: 400; font-size: 2.5cqw; line-height: 1; white-space: nowrap; }
+.brow .track { display: block; height: .36cqw; margin-top: .7cqw; background: var(--soft); }
+.brow .track i { display: block; height: 100%; background: var(--ink); }
+.brow.top .track i { background: var(--accent); }
+.brow.top .bl b { color: var(--accent); }
+.gender .gfigs { display: flex; justify-content: space-between; gap: 2cqw; }
+.gender .gfigs div { font-size: 1.1cqw; color: var(--grey); }
+.gender .gfigs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 5.6cqw; line-height: .95; color: var(--ink); margin-bottom: .3cqw; }
+.gender .gf b { color: var(--accent); }
+.p-aud .cols.n2 .gender .gfigs b, .p-aud .cols.n1 .gender .gfigs b { font-size: 8cqw; }
+.p-aud .cols.n2 .gender .gbar { height: .9cqw; margin-top: 1.6cqw; }
+.gender .gh { text-align: right; }
+.gender .gbar { height: .7cqw; margin-top: 1.2cqw; background: var(--lead); }
+.gender .gbar i { display: block; height: 100%; background: var(--accent); }
 .split { display: flex; flex-direction: column; gap: 2.4cqw; }
 .split div { font-size: 1.3cqw; color: var(--grey); }
 .split b { display: block; font-family: var(--serif); font-weight: 400; font-size: 8cqw; line-height: .9; color: var(--accent); }
@@ -113,6 +130,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-shots .frame { flex: 0 0 auto; height: var(--fh, 29cqw); aspect-ratio: 9 / 16; display: grid; place-items: end center; overflow: hidden; }
 .p-shots .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; box-shadow: 0 0 0 1px var(--soft); }
 .p-shots figcaption { font-size: .9cqw; color: var(--grey); letter-spacing: .02em; }
+
+/* Logos officiels des réseaux, devant leur nom (couleur du texte, aucun effet). */
+.pico { display: inline-block; width: .8em; height: .8em; margin-right: .38em; vertical-align: -.06em; flex: none; }
+.acc-id h4 .pico { font-style: normal; }
 
 /* ── 4 bis · Ses comptes : aperçu de profil et derniers posts ─────────────── */
 .p-accounts { padding: 4.4cqw 4.6cqw 3.2cqw; display: grid; grid-template-rows: auto 1fr; }
@@ -220,6 +241,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-contact .ways div { display: grid; gap: .3cqw; }
 .p-contact .ways span { font-size: .86cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--grey); }
 .p-contact .ways a { font-family: var(--serif); font-size: 2.3cqw; color: var(--ink); text-decoration: none; width: fit-content; }
+.p-contact .ways .mails { display: flex; flex-direction: column; }
+.p-contact .ways .mails a + a { margin-top: .3cqw; }
 .p-contact .ways a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .p-contact .foot { margin-top: auto; padding-top: 2.4cqw; display: flex; justify-content: space-between; gap: 2cqw; font-size: .9cqw; color: var(--grey); }
 .p-contact .ph { height: 100%; background-position: 50% 30%; }
@@ -284,6 +307,14 @@ h1, h2, h3, h4, p { margin: 0; }
   .row .lead { transform: translateY(-4px); }
   .row b { font-size: 24px; }
   .split { flex-direction: row; gap: 26px; }
+  .bars { gap: 14px; }
+  .brow .bl { font-size: 15px; gap: 10px; }
+  .brow .bl b { font-size: 22px; }
+  .brow .track { height: 4px; margin-top: 6px; }
+  .gender .gfigs div { font-size: 13px; }
+  .gender .gfigs b, .p-aud .cols.n2 .gender .gfigs b, .p-aud .cols.n1 .gender .gfigs b { font-size: 48px; }
+  .p-aud .cols.n2 .gender .gbar { height: 8px; margin-top: 12px; }
+  .gender .gbar { height: 8px; margin-top: 12px; }
   .split div { font-size: 14px; }
   .split b { font-size: 64px; }
   .p-shots .prints { justify-content: flex-start; overflow-x: auto; gap: 12px; padding-bottom: 6px; }
