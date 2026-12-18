@@ -65,7 +65,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-cover .figs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6cqw; color: var(--ink); line-height: 1; margin-bottom: .45cqw; white-space: nowrap; }
 /* Bio longue : la couverture se resserre (--k, posé par fitCover) pour que les chiffres restent
  * dans la page, à la même hauteur que sur les autres kits. Rien sur téléphone : la page s'allonge. */
-@media print, (min-width: 760.02px) {
+@media print, (min-width: 760.02px), (orientation: landscape) {
   .p-cover.serre .name { font-size: calc(9.6cqw * var(--k)); }
   .p-cover.serre .meta { margin-top: calc(1.8cqw * var(--k)); }
   .p-cover.serre .bio { margin-top: calc(2.2cqw * var(--k)); max-width: 48ch; font-size: calc(1.62cqw * var(--b)); }
@@ -271,7 +271,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .lang-switch a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ── Téléphone : pages empilées, tailles fixes lisibles ───────────────────── */
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 760px) and (orientation: portrait) {
   .kit { gap: 14px; padding: 0 0 96px; }
   .pg { aspect-ratio: auto; max-width: none; box-shadow: none; container-type: normal; }
   .kicker, .p-aud h4, .p-contact .ways span { font-size: 11px; }
@@ -355,7 +355,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .pg-mails a { color: var(--grey); text-decoration: none; }
 .pg-mails a:first-child { color: var(--ink); }
 .pg-mails a:hover { text-decoration: underline; text-underline-offset: .25em; }
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 760px) and (orientation: portrait) {
   .p-accounts { padding: 28px 22px 30px; }
   .p-accounts header { flex-direction: column; gap: 8px; margin-bottom: 20px; }
   .p-accounts header h3 { font-size: 38px; }
@@ -434,3 +434,30 @@ html.og .pdf-btn, html.og .progress, html.og .lang-switch { display: none !impor
 .conf { display: block; }
 .conf a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 @media print { .conf { display: none; } }
+
+/* ── Téléphone en portrait : une lecture continue, comme une appli ──────────────
+ * Pas de bandes grises entre les pages (un filet suffit), les adresses une seule fois
+ * (en bas du contact), les captures qui défilent d'un glissement, image par image. */
+@media screen and (max-width: 760px) and (orientation: portrait) {
+  .kit { gap: 0; padding-top: 0; }
+  .pg + .pg { border-top: 1px solid var(--soft); }
+  .pg.has-mails:not(.p-contact) { padding-bottom: 0; }
+  .pg:not(.p-contact) > .pg-mails { display: none; }
+  .p-shots .prints { scroll-snap-type: x mandatory; margin: 0 -22px; padding: 0 22px 6px; scroll-padding: 0 22px; scrollbar-width: none; }
+  .p-shots .prints::-webkit-scrollbar { display: none; }
+  .p-shots figure { flex: 0 0 62%; scroll-snap-align: start; }
+}
+
+/* ── Téléphone en paysage : le kit comme sur ordinateur ──────────────────────────
+ * Chaque page tient pile dans l'écran, et le défilement s'arrête page après page,
+ * comme une présentation. */
+@media screen and (orientation: landscape) and (max-height: 560px) {
+  html { scroll-snap-type: y mandatory; }
+  .kit { gap: 12px; padding: 12px 0; }
+  .pg { width: min(calc(100vw - 24px), calc((100svh - 24px) * 16 / 9)); scroll-snap-align: center; scroll-snap-stop: always; }
+  /* Le bouton PDF devient une icône ronde, dans la marge à droite de la page. */
+  .pdf-btn { right: 10px; bottom: 10px; padding: 11px; font-size: 0; gap: 0; letter-spacing: 0; }
+  .pdf-btn svg { width: 16px; height: 16px; }
+  .lang-switch { left: 10px; bottom: 10px; font-size: .6rem; }
+  .lang-switch a { padding: .45rem .65rem; }
+}

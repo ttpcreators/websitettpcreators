@@ -502,7 +502,7 @@
     var c = kit.querySelector(".p-cover");
     if (!c) return;
     c.classList.remove("serre");
-    if (window.matchMedia && window.matchMedia("screen and (max-width: 760px)").matches) return;
+    if (window.matchMedia && window.matchMedia("screen and (max-width: 760px) and (orientation: portrait)").matches) return;
     var txt = c.querySelector(".txt"), name = c.querySelector(".name"), kicker = c.querySelector(".kicker");
     function fits() {
       // Le bas utile s'arrête au-dessus du pied (les deux adresses), compté dans le padding.
