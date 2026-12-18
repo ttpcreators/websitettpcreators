@@ -65,6 +65,8 @@
       intro: u.intro || "",
       region: u.region || "", home: u.home || "", pets: u.pets || "", sports: u.sports || "",
       gear: arr(u.gear), collabs: arr(u.collabs), portfolio: arr(u.portfolio),
+      // Adresse du créateur chez l'agence (alias, ajouté par la vue public_mediakit) : @ttpcreators.pro seulement.
+      aliasMail: /^[^@\s"<>]+@ttpcreators\.pro$/i.test(String(mk.aliasMail || "").trim()) ? String(mk.aliasMail).trim().toLowerCase() : "",
     };
   }
 
@@ -157,7 +159,14 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach(function (e) { _io.observe(e); });
   }
-  function paint(x, animate) { kit.innerHTML = build(x); wireReveals(animate); }
+  // Pied de chaque page : l'adresse du créateur, puis celle de Marc (demande de Marc, 18 déc. 2026).
+  var MARC_MAIL = "marc@ttpcreators.pro";
+  function addMails(x) {
+    var mails = [x.aliasMail, MARC_MAIL].filter(function (m, i, xs) { return m && xs.indexOf(m) === i; });
+    var html = '<div class="u-mails">' + mails.map(function (m) { return '<a href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("") + "</div>";
+    Array.prototype.forEach.call(kit.querySelectorAll(".u-slide"), function (s) { s.classList.add("has-mails"); s.insertAdjacentHTML("beforeend", html); });
+  }
+  function paint(x, animate) { kit.innerHTML = build(x); addMails(x); wireReveals(animate); }
 
   // 1) rendu immédiat depuis window.MK (baké, déterministe pour le PDF)
   applyTheme(((window.MK || {}).mediakit || {}).theme);

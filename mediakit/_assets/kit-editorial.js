@@ -160,6 +160,9 @@
       // Tarifs jamais publiés (décision de Marc, 5 déc. 2026), même si la fiche ne les masque pas.
       rates: [],
       ratesNote: EN ? (has(mk.ratesNoteEn) ? mk.ratesNoteEn : RATES_NOTE) : (has(mk.ratesNote) ? mk.ratesNote : RATES_NOTE),
+      // Adresse mail du créateur chez l'agence (son alias, ajouté par la vue public_mediakit).
+      // Seulement une adresse @ttpcreators.pro : jamais une adresse perso.
+      aliasMail: /^[^@\s"<>]+@ttpcreators\.pro$/i.test(String(mk.aliasMail || "").trim()) ? String(mk.aliasMail).trim().toLowerCase() : "",
     };
   }
 
@@ -318,6 +321,14 @@
       '<div class="ph" role="img" aria-label="' + esc(data.name) + '"' + bg(data.photos.contact || data.photos.hero || data.photoUrl) + "></div></section>";
   }
 
+  // ── Pied de chaque page : l'adresse du créateur, puis celle de Marc ─────────
+  // (demande de Marc, 18 déc. 2026). Sans alias, seule la ligne de Marc reste.
+  var MARC_MAIL = "marc@ttpcreators.pro";
+  function pageMails(data) {
+    var mails = [data.aliasMail, MARC_MAIL].filter(function (m, i, xs) { return m && xs.indexOf(m) === i; });
+    return '<div class="pg-mails">' + mails.map(function (m) { return '<a href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("") + "</div>";
+  }
+
   function build(data) {
     return buildCover(data) + buildPlatforms(data) + buildAudience(data) + buildShots(data) + buildBrands(data) + buildContact(data);
   }
@@ -355,8 +366,10 @@
     if (window.matchMedia && window.matchMedia("screen and (max-width: 760px)").matches) return;
     var txt = c.querySelector(".txt"), name = c.querySelector(".name"), kicker = c.querySelector(".kicker");
     function fits() {
+      // Le bas utile s'arrête au-dessus du pied (les deux adresses), compté dans le padding.
       var w = c.clientWidth, last = txt.lastElementChild.getBoundingClientRect().bottom;
-      return last <= c.getBoundingClientRect().bottom - w * 0.039 &&
+      var bottom = c.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(c).paddingBottom) || 0);
+      return last <= bottom - w * 0.039 &&
         name.getBoundingClientRect().top >= kicker.getBoundingClientRect().bottom + w * 0.014;
     }
     if (!c.clientWidth || fits()) return;
@@ -377,6 +390,8 @@
       return;
     }
     kit.innerHTML = build(data);
+    var mails = pageMails(data);
+    Array.prototype.forEach.call(kit.querySelectorAll(".pg"), function (pg) { pg.classList.add("has-mails"); pg.insertAdjacentHTML("beforeend", mails); });
     fitCover();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCover);
     if (data.name) document.title = data.name + " · Media kit TTP Creators";

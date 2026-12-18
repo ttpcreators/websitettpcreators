@@ -234,6 +234,23 @@ h1, h2, h3, h4, p { margin: 0; }
   .lang-switch a { padding: .6rem .8rem; }
 }
 
+/* ── Pied de chaque page : l'adresse du créateur, puis celle de Marc ──────────
+ * Bandeau fin sous le contenu (la page lui réserve sa hauteur), jamais par-dessus. */
+.pg.has-mails { --mails-h: 3.8cqw; padding-bottom: var(--mails-h); }
+.pg-mails {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--mails-h);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
+  padding: 0 4.6cqw; border-top: 1px solid var(--soft); background: var(--paper);
+  font-size: .86cqw; line-height: 1.35; letter-spacing: .02em;
+}
+.pg-mails a { color: var(--grey); text-decoration: none; }
+.pg-mails a:first-child { color: var(--ink); }
+.pg-mails a:hover { text-decoration: underline; text-underline-offset: .25em; }
+@media screen and (max-width: 760px) {
+  .pg.has-mails { --mails-h: 60px; }
+  .pg-mails { padding: 0 22px; font-size: 13px; align-items: flex-start; }
+}
+
 /* ── PDF : une page = une diapo 16:9 paysage (rendu par Chrome en CI) ─────── */
 @media print {
   @page { size: 338.67mm 190.5mm; margin: 0; }
