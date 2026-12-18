@@ -145,18 +145,26 @@
   // du bucket public et des liens vers Instagram / TikTok ; tout le reste est ignoré.
   var IMG_RE = { instagram: /^feed\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.jpg$/, tiktok: /^tt\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.jpg$/ };
   var URL_RE = { instagram: /^https:\/\/(www\.)?instagram\.com\//, tiktok: /^https:\/\/(www\.)?tiktok\.com\// };
-  function apercus(a) {
-    a = a || {};
-    var out = [];
+  var HANDLE_RE = /^[A-Za-z0-9._]{2,30}$/;
+  // Un compte par réseau dès qu'un pseudo est connu : celui de la connexion (aperçu), sinon
+  // celui de la fiche (`reseaux`, vue public_mediakit), sinon le pseudo principal du kit.
+  // Les derniers posts s'ajoutent seulement s'il y en a au moins 3.
+  function apercus(mk, row, platforms) {
+    var a = mk.apercus || {}, res = mk.reseaux || {}, out = [];
+    var main = String((row && row.platform) || "instagram").toLowerCase();
+    var mainHandle = String(mk.handle || (row && row.handle) || "").replace(/^@/, "").trim();
     ["instagram", "tiktok"].forEach(function (k) {
-      var x = a[k];
-      if (!x || !/^[A-Za-z0-9._]{1,30}$/.test(String(x.username || ""))) return;
+      var x = a[k] || {};
+      var handle = [x.username, res[k], main.indexOf(k) >= 0 ? mainHandle : ""].map(function (h) { return String(h || "").replace(/^@/, "").trim(); })
+        .filter(function (h) { return HANDLE_RE.test(h); })[0];
+      var pl = platforms.filter(function (p) { return p.key === k; })[0];
+      if (!handle || !(pl || res[k] || x.username)) return;
       var items = (Array.isArray(x.items) ? x.items : []).filter(function (it) {
         return it && IMG_RE[k].test(String(it.img || "")) && URL_RE[k].test(String(it.url || ""));
       }).slice(0, 6);
-      if (items.length < 3) return;
-      out.push({ key: k, username: String(x.username), followers: num(x.followers), posts: num(x.posts), likes: num(x.likes),
-        avatar: k === "tiktok" && IMG_RE.tiktok.test(String(x.avatar || "")) ? x.avatar : null, items: items });
+      var f = num(x.followers);
+      out.push({ key: k, username: handle, followers: isFinite(f) && f > 0 ? f : num(pl && pl.followers), posts: num(x.posts), likes: num(x.likes),
+        avatar: k === "tiktok" && IMG_RE.tiktok.test(String(x.avatar || "")) ? x.avatar : null, items: items.length >= 3 ? items : [] });
     });
     return out;
   }
@@ -185,7 +193,7 @@
       ratesNote: EN ? (has(mk.ratesNoteEn) ? mk.ratesNoteEn : RATES_NOTE) : (has(mk.ratesNote) ? mk.ratesNote : RATES_NOTE),
       // Adresse mail du créateur chez l'agence (son alias, ajouté par la vue public_mediakit).
       // Seulement une adresse @ttpcreators.pro : jamais une adresse perso.
-      apercus: apercus(mk.apercus),
+      apercus: apercus(mk, row, platforms),
       aliasMail: /^[^@\s"<>]+@ttpcreators\.pro$/i.test(String(mk.aliasMail || "").trim()) ? String(mk.aliasMail).trim().toLowerCase() : "",
     };
   }
@@ -317,9 +325,10 @@
     var accs = data.apercus;
     if (!accs.length) return "";
     var solo = accs.length === 1;
+    var anyPosts = accs.some(function (a) { return a.items.length; });
     var cards = accs.map(function (a) {
       var label = PLAT_LABEL[a.key];
-      var avatar = a.key === "tiktok" ? (a.avatar ? storageImg(a.avatar, 160) : null) : data.photoUrl;
+      var avatar = a.key === "tiktok" && a.avatar ? storageImg(a.avatar, 160) : data.photoUrl;
       var figs = [];
       if (isFinite(a.followers) && a.followers > 0) figs.push([compactTxt(a.followers), L("abonnés", "followers")]);
       if (a.key === "instagram" && isFinite(a.posts) && a.posts > 0) figs.push([compactTxt(a.posts), L("publications", "posts")]);
@@ -329,17 +338,61 @@
         '<span class="acc-av ph"' + bg(avatar) + "></span>" +
         '<div class="acc-id"><h4>' + esc(label) + '</h4><a href="' + esc(link) + '" target="_blank" rel="noreferrer">@' + esc(a.username) + "</a></div>" +
         (figs.length ? '<div class="acc-figs">' + figs.map(function (f) { return '<div><b class="tnum">' + esc(f[0]) + "</b>" + esc(f[1]) + "</div>"; }).join("") + "</div>" : "") +
-        '</div><div class="acc-grid">' + a.items.map(function (it) {
+        "</div>" + (a.items.length ? "" : accEmpty(a, link, data.photos.hero || data.photoUrl)) + (a.items.length ? '<div class="acc-grid">' + a.items.map(function (it) {
           var v = num(it.views);
           return '<a class="acc-post" href="' + esc(it.url) + '" target="_blank" rel="noreferrer" aria-label="' + esc(label) + '">' +
             '<img src="' + esc(storageImg(it.img, solo ? 420 : 360)) + '" alt="" loading="eager">' +
             (a.key === "tiktok" && isFinite(v) && v > 0 ? '<span class="acc-views tnum">' + esc(compactTxt(v)) + L(" vues", " views") + "</span>" : "") + "</a>";
-        }).join("") + "</div></div>";
+        }).join("") + "</div>" : "") + "</div>";
     }).join("");
-    return '<section class="pg p-accounts' + (solo ? " solo" : "") + '"><header><h3>' + L("Ses comptes, <i>en ce moment</i>", "Accounts, <i>right now</i>") + "</h3>" +
-      '<p class="kicker">' + L("Derniers posts publiés", "Latest posts") + "</p></header>" +
+    return '<section class="pg p-accounts' + (solo ? " solo" : "") + (anyPosts ? "" : " no-posts") + '"><header><h3>' + L("Ses comptes, <i>en ce moment</i>", "Accounts, <i>right now</i>") + "</h3>" +
+      '<p class="kicker">' + (anyPosts ? L("Derniers posts publiés", "Latest posts") : L("Ses profils", "Profiles")) + "</p></header>" +
       '<div class="accs">' + cards + "</div></section>";
   }
+
+  // Profil sans posts : le pseudo en grand, un lien vers le profil et, pour TikTok, le bloc
+  // officiel de TikTok chargé seulement au clic du visiteur (rien de TikTok avant : pas de
+  // cookie tiers sans geste, voir /confidentialite/#tiktok).
+  function accEmpty(a, link, cover) {
+    var act = a.key === "tiktok"
+      ? '<button type="button" class="acc-e-btn" data-tt="' + esc(a.username) + '">' + L("Voir ses vidéos", "See videos") + '</button><p class="acc-e-note">' + L("Chargées depuis TikTok", "Loaded from TikTok") + "</p>"
+      : '<a class="acc-e-btn" href="' + esc(link) + '" target="_blank" rel="noreferrer">' + L("Voir le profil", "See profile") + "</a>";
+    return '<div class="acc-empty' + (cover ? " has-cover" : "") + '">' + (cover ? '<span class="acc-e-img"' + bg(cover) + "></span>" : "") +
+      '<div class="acc-e-txt"><p class="acc-e-h">@' + esc(a.username) + "</p>" +
+      '<p class="acc-e-url">' + esc(link.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</p>" +
+      '<div class="acc-e-act">' + act + "</div></div></div>";
+  }
+
+  // Bloc officiel de TikTok (profil et dernières vidéos), dans une feuille par-dessus la page.
+  function openTikTok(handle) {
+    if (!HANDLE_RE.test(handle)) return;
+    var id = "tt-sheet-" + handle.replace(/[^A-Za-z0-9_-]/g, "_");
+    var sheet = document.getElementById(id);
+    if (!sheet) {
+      sheet = document.createElement("div");
+      sheet.id = id;
+      sheet.className = "tt-sheet";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-label", "TikTok @" + handle);
+      sheet.innerHTML = '<div class="tt-box"><button type="button" class="tt-close" aria-label="' + L("Fermer", "Close") + '">×</button>' +
+        '<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@' + esc(handle) + '" data-unique-id="' + esc(handle) + '" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0">' +
+        '<section><a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@' + esc(handle) + '?refer=creator_embed">@' + esc(handle) + "</a></section></blockquote></div>";
+      sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest(".tt-close")) sheet.hidden = true; });
+      document.body.appendChild(sheet);
+      var sc = document.createElement("script");
+      sc.src = "https://www.tiktok.com/embed.js";
+      sc.async = true;
+      document.body.appendChild(sc);
+    }
+    sheet.hidden = false;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-tt]");
+    if (b) openTikTok(b.getAttribute("data-tt"));
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") Array.prototype.forEach.call(document.querySelectorAll(".tt-sheet"), function (x) { x.hidden = true; });
+  });
 
   // ── 5 · Marques et tarifs ──────────────────────────────────────────────────
   function buildBrands(data) {

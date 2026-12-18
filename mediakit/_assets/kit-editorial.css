@@ -141,6 +141,40 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-accounts.solo .acc-id h4 { font-size: 2.6cqw; }
 .p-accounts.solo .acc-figs b { font-size: 3.2cqw; }
 
+/* Profil sans posts (compte pas connecté) : même place que la grille, photo du créateur. */
+.acc-empty { position: relative; aspect-ratio: 3 / 2; background: var(--soft); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+.acc-e-img { position: absolute; inset: 0; background: center 25% / cover no-repeat; }
+.acc-empty.has-cover .acc-e-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 11, 13, .85), rgba(11, 11, 13, 0) 65%); }
+.acc-e-txt { position: relative; padding: 2.2cqw 2cqw; display: flex; flex-direction: column; align-items: center; gap: .4cqw; }
+.acc-empty:not(.has-cover) { align-items: center; }
+.acc-e-h { margin: 0; font-family: var(--serif); font-size: 2.6cqw; line-height: 1; color: var(--ink); }
+.acc-e-url { margin: 0; font-size: .9cqw; color: var(--grey); letter-spacing: .02em; }
+.acc-e-act { margin-top: .8cqw; display: flex; flex-direction: column; align-items: center; gap: .4cqw; }
+.acc-e-btn { font: inherit; font-size: 1cqw; letter-spacing: .04em; padding: .7cqw 1.6cqw; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; text-decoration: none; }
+.acc-e-btn:hover { background: transparent; color: var(--ink); }
+.acc-e-note { margin: 0; font-size: .75cqw; color: var(--grey); }
+.acc-empty.has-cover .acc-e-h { color: #fff; }
+.acc-empty.has-cover .acc-e-url, .acc-empty.has-cover .acc-e-note { color: #d4d4d8; }
+.acc-empty.has-cover .acc-e-btn { background: #fff; color: #0b0b0d; border-color: #fff; }
+.acc-empty.has-cover .acc-e-btn:hover { background: transparent; color: #fff; }
+/* Seul réseau, sans posts : photo portrait à gauche, pseudo en grand à droite. */
+.p-accounts.solo .acc-empty { aspect-ratio: auto; height: 26cqw; justify-content: flex-start; align-items: center; text-align: left; }
+.p-accounts.solo .acc-e-img { right: auto; width: 19.5cqw; }
+.p-accounts.solo .acc-e-img::after { display: none; }
+.p-accounts.solo .acc-empty.has-cover .acc-e-txt { margin-left: 19.5cqw; }
+.p-accounts.solo .acc-e-txt { align-items: flex-start; padding: 0 4cqw; gap: .7cqw; }
+.p-accounts.solo .acc-e-h { font-size: 4.6cqw; color: var(--ink) !important; }
+.p-accounts.solo .acc-e-url { font-size: 1.1cqw; color: var(--grey) !important; }
+.p-accounts.solo .acc-e-act { align-items: flex-start; }
+.p-accounts.solo .acc-e-note { color: var(--grey) !important; }
+.p-accounts.solo .acc-empty.has-cover .acc-e-btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.p-accounts.no-posts .accs { align-content: center; }
+.tt-sheet { position: fixed; inset: 0; z-index: 50; background: rgba(11, 11, 13, .72); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.tt-sheet[hidden] { display: none; }
+.tt-box { position: relative; background: #fff; max-width: 820px; width: 100%; max-height: calc(100vh - 48px); overflow: auto; padding: 20px; }
+.tt-close { position: absolute; top: 6px; right: 10px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: #0b0b0d; }
+@media print { .acc-e-act, .tt-sheet { display: none !important; } }
+
 /* ── 5 · Marques et tarifs ────────────────────────────────────────────────── */
 .p-brands { display: grid; grid-template-columns: 1.25fr 1fr; }
 .p-brands.one { grid-template-columns: 1fr; }
@@ -305,6 +339,20 @@ h1, h2, h3, h4, p { margin: 0; }
   .acc-figs b, .p-accounts.solo .acc-figs b { font-size: 22px; }
   .acc-grid, .p-accounts.solo .acc-grid { grid-template-columns: repeat(3, 1fr); gap: 3px; }
   .acc-views { font-size: 11px; padding: 2px 6px; left: 6px; bottom: 6px; }
+  .acc-empty, .p-accounts.solo .acc-empty { aspect-ratio: 4 / 5; height: auto; justify-content: center; align-items: flex-end; text-align: center; }
+  .p-accounts.solo .acc-e-img { right: 0; width: auto; }
+  .p-accounts.solo .acc-e-img::after { display: block; }
+  .p-accounts.solo .acc-empty.has-cover .acc-e-txt { margin-left: 0; }
+  .acc-e-txt, .p-accounts.solo .acc-e-txt { align-items: center; padding: 22px 16px; gap: 6px; }
+  .acc-e-h, .p-accounts.solo .acc-e-h { font-size: 26px; color: #fff !important; }
+  .p-accounts.solo .acc-e-url, .p-accounts.solo .acc-e-note { color: #d4d4d8 !important; }
+  .acc-e-url, .p-accounts.solo .acc-e-url { font-size: 13px; }
+  .p-accounts.solo .acc-e-act { align-items: center; }
+  .p-accounts.solo .acc-empty.has-cover .acc-e-btn { background: #fff; color: #0b0b0d; border-color: #fff; }
+  .acc-e-h { font-size: 26px; }
+  .acc-e-act { margin-top: 10px; gap: 6px; }
+  .acc-e-btn { font-size: 14px; padding: 10px 18px; }
+  .acc-e-note { font-size: 11px; }
   .p-brands.list { grid-template-columns: 1fr; }
   .p-brands.list .l { border-right: 0; padding-bottom: 8px; }
   .p-brands.list .l h3 { font-size: 34px; margin-top: 16px; }
