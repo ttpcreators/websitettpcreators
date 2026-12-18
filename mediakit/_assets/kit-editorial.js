@@ -141,6 +141,29 @@
   }
   function bg(url) { return url ? ' style="background-image:url(&quot;' + esc(url) + '&quot;)"' : ""; }
 
+  // Aperçu des comptes (vue public_mediakit, clé `apercus`) : seulement des chemins d'image
+  // du bucket public et des liens vers Instagram / TikTok ; tout le reste est ignoré.
+  var IMG_RE = { instagram: /^feed\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.jpg$/, tiktok: /^tt\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.jpg$/ };
+  var URL_RE = { instagram: /^https:\/\/(www\.)?instagram\.com\//, tiktok: /^https:\/\/(www\.)?tiktok\.com\// };
+  function apercus(a) {
+    a = a || {};
+    var out = [];
+    ["instagram", "tiktok"].forEach(function (k) {
+      var x = a[k];
+      if (!x || !/^[A-Za-z0-9._]{1,30}$/.test(String(x.username || ""))) return;
+      var items = (Array.isArray(x.items) ? x.items : []).filter(function (it) {
+        return it && IMG_RE[k].test(String(it.img || "")) && URL_RE[k].test(String(it.url || ""));
+      }).slice(0, 6);
+      if (items.length < 3) return;
+      out.push({ key: k, username: String(x.username), followers: num(x.followers), posts: num(x.posts), likes: num(x.likes),
+        avatar: k === "tiktok" && IMG_RE.tiktok.test(String(x.avatar || "")) ? x.avatar : null, items: items });
+    });
+    return out;
+  }
+  function storageImg(path, w) {
+    return SB_URL + "/storage/v1/render/image/public/avatars/" + path.split("/").map(encodeURIComponent).join("/") + "?width=" + (w || 480) + "&quality=72";
+  }
+
   function normalize(row) {
     var mk = (row && row.mediakit) || {}, au = mk.audience || {};
     var platforms = (arr(mk.platforms) || []).filter(function (p) { return p && p.key; });
@@ -162,6 +185,7 @@
       ratesNote: EN ? (has(mk.ratesNoteEn) ? mk.ratesNoteEn : RATES_NOTE) : (has(mk.ratesNote) ? mk.ratesNote : RATES_NOTE),
       // Adresse mail du créateur chez l'agence (son alias, ajouté par la vue public_mediakit).
       // Seulement une adresse @ttpcreators.pro : jamais une adresse perso.
+      apercus: apercus(mk.apercus),
       aliasMail: /^[^@\s"<>]+@ttpcreators\.pro$/i.test(String(mk.aliasMail || "").trim()) ? String(mk.aliasMail).trim().toLowerCase() : "",
     };
   }
@@ -288,6 +312,35 @@
     return out;
   }
 
+  // ── 4 bis · Ses comptes : aperçu de profil, derniers posts ─────────────────
+  function buildAccounts(data) {
+    var accs = data.apercus;
+    if (!accs.length) return "";
+    var solo = accs.length === 1;
+    var cards = accs.map(function (a) {
+      var label = PLAT_LABEL[a.key];
+      var avatar = a.key === "tiktok" ? (a.avatar ? storageImg(a.avatar, 160) : null) : data.photoUrl;
+      var figs = [];
+      if (isFinite(a.followers) && a.followers > 0) figs.push([compactTxt(a.followers), L("abonnés", "followers")]);
+      if (a.key === "instagram" && isFinite(a.posts) && a.posts > 0) figs.push([compactTxt(a.posts), L("publications", "posts")]);
+      if (a.key === "tiktok" && isFinite(a.likes) && a.likes > 0) figs.push([compactTxt(a.likes), L("j'aime", "likes")]);
+      var link = a.key === "tiktok" ? "https://www.tiktok.com/@" + a.username : "https://www.instagram.com/" + a.username + "/";
+      return '<div class="acc acc-' + a.key + '"><div class="acc-head">' +
+        '<span class="acc-av ph"' + bg(avatar) + "></span>" +
+        '<div class="acc-id"><h4>' + esc(label) + '</h4><a href="' + esc(link) + '" target="_blank" rel="noreferrer">@' + esc(a.username) + "</a></div>" +
+        (figs.length ? '<div class="acc-figs">' + figs.map(function (f) { return '<div><b class="tnum">' + esc(f[0]) + "</b>" + esc(f[1]) + "</div>"; }).join("") + "</div>" : "") +
+        '</div><div class="acc-grid">' + a.items.map(function (it) {
+          var v = num(it.views);
+          return '<a class="acc-post" href="' + esc(it.url) + '" target="_blank" rel="noreferrer" aria-label="' + esc(label) + '">' +
+            '<img src="' + esc(storageImg(it.img, solo ? 420 : 360)) + '" alt="" loading="eager">' +
+            (a.key === "tiktok" && isFinite(v) && v > 0 ? '<span class="acc-views tnum">' + esc(compactTxt(v)) + L(" vues", " views") + "</span>" : "") + "</a>";
+        }).join("") + "</div></div>";
+    }).join("");
+    return '<section class="pg p-accounts' + (solo ? " solo" : "") + '"><header><h3>' + L("Ses comptes, <i>en ce moment</i>", "Accounts, <i>right now</i>") + "</h3>" +
+      '<p class="kicker">' + L("Derniers posts publiés", "Latest posts") + "</p></header>" +
+      '<div class="accs">' + cards + "</div></section>";
+  }
+
   // ── 5 · Marques et tarifs ──────────────────────────────────────────────────
   function buildBrands(data) {
     var brands = data.brands, rates = data.rates;
@@ -340,7 +393,7 @@
   }
 
   function build(data) {
-    return buildCover(data) + buildPlatforms(data) + buildAudience(data) + buildShots(data) + buildBrands(data) + buildContact(data);
+    return buildCover(data) + buildPlatforms(data) + buildAudience(data) + buildShots(data) + buildAccounts(data) + buildBrands(data) + buildContact(data);
   }
 
   // ── Aperçu de partage (?og=1) : la couverture resserrée en carte 1200×630 ───
