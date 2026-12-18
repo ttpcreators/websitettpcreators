@@ -273,39 +273,50 @@
   }
 
   // ── 3 · Audience ───────────────────────────────────────────────────────────
+  // Une ligne par tranche : libellé, part en %, et une barre proportionnelle à la plus grande
+  // part du groupe (lecture d'un coup d'œil, comme un graphique).
   function rows(list, key) {
-    return list.filter(function (r) { return r && has(r[key]) && has(r.pct); }).map(function (r) {
+    var ok = list.filter(function (r) { return r && has(r[key]) && has(r.pct) && isFinite(num(r.pct)); });
+    if (!ok.length) return "";
+    var max = ok.reduce(function (m, r) { return Math.max(m, num(r.pct)); }, 0) || 1;
+    return '<div class="bars">' + ok.map(function (r, i) {
       var label = tv(String(r[key]).trim()).replace(/\s*-\s*/, "–");
       if (/^Reunion$/i.test(label)) label = "La Réunion";
       if (key === "label" && /^\d+–\d+$|^\d+\+$/.test(label) && !EN) label += " ans";
-      return '<div class="row">' + esc(label) + '<span class="lead"></span><b class="tnum">' + esc(pct(r.pct)) + "</b></div>";
-    }).join("");
+      var w = Math.max(2, Math.round(num(r.pct) / max * 100));
+      return '<div class="brow' + (num(r.pct) === max ? " top" : "") + '"><div class="bl"><span>' + esc(label) + '</span><b class="tnum">' + esc(pct(r.pct)) + "</b></div>" +
+        '<span class="track"><i style="width:' + w + '%"></i></span></div>';
+    }).join("") + "</div>";
   }
   function buildAudience(data) {
     var a = data.audience, cols = [];
     var gf = a.gender.femmes, gh = a.gender.hommes;
     if (has(gf) && !has(gh)) gh = String(Math.max(0, 100 - num(gf)));
     else if (has(gh) && !has(gf)) gf = String(Math.max(0, 100 - num(gh)));
-    var left = "";
-    if (a.age.length) left += "<h4>" + L("Âge", "Age") + "</h4>" + rows(a.age, "label");
-    if (a.formats.length) left += '<h4 class="' + (left ? "gap" : "") + '">' + L("Formats regardés", "Formats watched") + "</h4>" + rows(a.formats, "label");
-    if (left) cols.push("<div>" + left + "</div>");
-    if (has(gf) || has(gh)) {
-      var g = [[num(gh), L("hommes", "men")], [num(gf), L("femmes", "women")]].filter(function (x) { return isFinite(x[0]); }).sort(function (x, y) { return y[0] - x[0]; });
-      cols.push("<div><h4>" + L("Genre", "Gender") + "</h4><div class=\"split\">" + g.map(function (x) {
-        return '<div><b class="tnum">' + esc(pct(String(x[0])).replace(/\s?%$/, "")) + "</b>% " + x[1] + "</div>";
-      }).join("") + "</div></div>");
+    // Colonne 1 : genre puis âge ; colonne 2 : pays ; colonne 3 : villes puis formats.
+    var c1 = "", c2 = "", c3 = "";
+    if (isFinite(num(gf)) && isFinite(num(gh)) && (has(gf) || has(gh))) {
+      var f = num(gf), h = num(gh), tot = (f + h) || 1;
+      c1 += "<h4>" + L("Genre", "Gender") + '</h4><div class="gender">' +
+        '<div class="gfigs"><div class="gf"><b class="tnum">' + esc(pct(String(f))) + "</b>" + L("femmes", "women") + "</div>" +
+        '<div class="gh"><b class="tnum">' + esc(pct(String(h))) + "</b>" + L("hommes", "men") + "</div></div>" +
+        '<div class="gbar"><i style="width:' + (f / tot * 100).toFixed(1) + '%"></i></div></div>';
     }
-    var right = "";
-    if (a.pays.length) right += "<h4>" + L("Pays", "Countries") + "</h4>" + rows(a.pays, "name");
-    if (a.villes.length) right += '<h4 class="' + (right ? "gap" : "") + '">' + L("Villes", "Cities") + "</h4>" + rows(a.villes, "name");
-    if (right) cols.push("<div>" + right + "</div>");
+    var rAge = rows(a.age, "label"), rPays = rows(a.pays, "name"), rVilles = rows(a.villes, "name"), rFmt = rows(a.formats, "label");
+    var age = rAge ? "<h4>" + L("Âge", "Age") + "</h4>" + rAge : "";
+    if (rPays) c2 += "<h4>" + L("Pays", "Countries") + "</h4>" + rPays;
+    if (rVilles) c3 += "<h4>" + L("Villes", "Cities") + "</h4>" + rVilles;
+    if (rFmt) c3 += '<h4 class="' + (c3 ? "gap" : "") + '">' + L("Formats regardés", "Formats watched") + "</h4>" + rFmt;
+    // Sans pays ni villes, l'âge prend sa propre colonne (sinon des barres sur toute la largeur).
+    if (!c2 && !c3) c2 = age;
+    else if (age) c1 += c1 ? age.replace("<h4>", '<h4 class="gap">') : age;
+    [c1, c2, c3].forEach(function (c) { if (c) cols.push("<div>" + c + "</div>"); });
     if (!cols.length) return "";
     var main = data.platforms.filter(function (p) { return p.key === data.platform; })[0] || data.platforms[0] || {};
     var src = PLAT_LABEL[main.key] || PLAT_LABEL[data.platform] || "Instagram";
     return '<section class="pg p-aud"><header><h3>' + L("Qui suit ", "Who follows ") + esc(firstName(data.name)) + L(", <i>et où</i>", ", <i>and where</i>") + "</h3>" +
       '<p class="kicker">' + esc(src) + L(" · 30 derniers jours", " · last 30 days") + "</p></header>" +
-      '<div class="cols">' + cols.join("") + "</div></section>";
+      '<div class="cols n' + cols.length + '">' + cols.join("") + "</div></section>";
   }
 
   // ── 4 · Captures (profils + statistiques), 6 au plus ───────────────────────
@@ -439,19 +450,22 @@
     return '<section class="pg p-contact"><div class="txt"><p class="kicker">Contact</p>' +
       "<h2>" + L("Travaillons<i>ensemble</i>", "Let’s work<i>together</i>") + "</h2>" +
       '<div class="ways">' +
-      '<div><span>' + L("E-mail", "Email") + '</span><a href="mailto:partnerships@ttpcreators.pro">partnerships@ttpcreators.pro</a></div>' +
+      '<div class="mails"><span>' + L("E-mail", "Email") + "</span>" + kitMails(data).map(function (m) { return '<a href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("") + "</div>" +
       '<div><span>' + L("Téléphone", "Phone") + '</span><a class="tnum" href="tel:+33766259803">' + L("07 66 25 98 03", "+33 7 66 25 98 03") + "</a></div>" +
       '<div><span>Instagram</span><a href="https://instagram.com/ttpcreators" target="_blank" rel="noreferrer">@ttpcreators</a></div></div>' +
       '<div class="foot"><span>TTP Creators · Talent management · ' + L("Lyon et Genève", "Lyon & Geneva") + '<span class="conf"><a href="/confidentialite/#' + L("ouvertures", "openings") + '">' + L("Confidentialité", "Privacy") + "</a></span></span><span>Media kit " + esc(data.name) + ' · <span class="js-month">' + monthFR() + "</span></span></div></div>" +
       '<div class="ph" role="img" aria-label="' + esc(data.name) + '"' + bg(data.photos.contact || data.photos.hero || data.photoUrl) + "></div></section>";
   }
 
-  // ── Pied de chaque page : l'adresse du créateur, puis celle de Marc ─────────
-  // (demande de Marc, 18 déc. 2026). Sans alias, seule la ligne de Marc reste.
-  var MARC_MAIL = "marc@ttpcreators.pro";
-  function pageMails(data) {
-    var mails = [data.aliasMail, MARC_MAIL].filter(function (m, i, xs) { return m && xs.indexOf(m) === i; });
-    return '<div class="pg-mails">' + mails.map(function (m) { return '<a href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("") + "</div>";
+  // ── Adresses (demande de Marc, 18 déc. 2026) ────────────────────────────────
+  // Page Contact : l'adresse du créateur, puis celle de Marc (sans alias, seule celle de Marc).
+  // Pied de chaque page : l'adresse partnerships de l'agence.
+  var MARC_MAIL = "marc@ttpcreators.pro", AGENCY_MAIL = "partnerships@ttpcreators.pro";
+  function kitMails(data) {
+    return [data.aliasMail, MARC_MAIL].filter(function (m, i, xs) { return m && xs.indexOf(m) === i; });
+  }
+  function pageMails() {
+    return '<div class="pg-mails"><a href="mailto:' + AGENCY_MAIL + '">' + AGENCY_MAIL + "</a></div>";
   }
 
   function build(data) {

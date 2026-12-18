@@ -133,11 +133,12 @@
     var meta = "";
     if (has(x.handle)) meta += '<div class="u-cline"><div class="k">Réseau</div><a class="v" href="https://instagram.com/' + esc(x.handle) + '" target="_blank" rel="noreferrer">@' + esc(x.handle) + "</a></div>";
     if (has(x.followers)) meta += '<div class="u-cline"><div class="k">Communauté (indicatif)</div><span class="v">' + esc(fmtFollowers(x.followers)) + "</span></div>";
-    meta += '<div class="u-cline"><div class="k">Email</div><a class="v" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a></div>";
+    var mails = kitMails(x);
+    meta += '<div class="u-cline"><div class="k">Email</div>' + mails.map(function (m) { return '<a class="v" href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("<br>") + "</div>";
     return '<section class="u-slide u-contact">' +
       '<div data-reveal><p class="eyebrow">Contact</p><h2 class="display u-contact-title">Travaillons<br>ensemble</h2></div>' +
       '<div class="u-contact-meta" data-reveal>' + meta + "</div>" +
-      '<a class="u-send" data-reveal href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Collab UGC — " + firstName(x.name)) + '">Me contacter</a>' +
+      '<a class="u-send" data-reveal href="mailto:' + esc(mails.join(",")) + '?subject=' + encodeURIComponent("Collab UGC — " + firstName(x.name)) + '">Me contacter</a>' +
       '<div class="u-footer">TTP Creators · Trust the Process · ttpcreators.pro<span class="conf"> · <a href="/confidentialite/#ouvertures">Confidentialité</a></span></div></section>';
   }
 
@@ -159,14 +160,17 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach(function (e) { _io.observe(e); });
   }
-  // Pied de chaque page : l'adresse du créateur, puis celle de Marc (demande de Marc, 18 déc. 2026).
+  // Adresses (demande de Marc, 18 déc. 2026) : page Contact = l'adresse du créateur puis celle
+  // de Marc ; pied de chaque page = l'adresse partnerships de l'agence.
   var MARC_MAIL = "marc@ttpcreators.pro";
-  function addMails(x) {
-    var mails = [x.aliasMail, MARC_MAIL].filter(function (m, i, xs) { return m && xs.indexOf(m) === i; });
-    var html = '<div class="u-mails">' + mails.map(function (m) { return '<a href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("") + "</div>";
+  function kitMails(x) {
+    return [x.aliasMail, MARC_MAIL].filter(function (m, i, xs) { return m && xs.indexOf(m) === i; });
+  }
+  function addMails() {
+    var html = '<div class="u-mails"><a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a></div>";
     Array.prototype.forEach.call(kit.querySelectorAll(".u-slide"), function (s) { s.classList.add("has-mails"); s.insertAdjacentHTML("beforeend", html); });
   }
-  function paint(x, animate) { kit.innerHTML = build(x); addMails(x); wireReveals(animate); }
+  function paint(x, animate) { kit.innerHTML = build(x); addMails(); wireReveals(animate); }
 
   // 1) rendu immédiat depuis window.MK (baké, déterministe pour le PDF)
   applyTheme(((window.MK || {}).mediakit || {}).theme);
