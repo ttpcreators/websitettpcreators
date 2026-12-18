@@ -93,7 +93,21 @@ html.js .u-slide [data-reveal].in { opacity: 1; transform: none; }
 }
 
 /* ---------- PRINT / PDF (une diapo = une page 16:9) ---------- */
+/* ---------- PIED DE CHAQUE PAGE : adresse du créateur, puis celle de Marc ---------- */
+.u-mails { position: absolute; right: clamp(1.6rem,6vw,8rem); bottom: 0; height: 52px; z-index: 1;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
+  font-family: var(--mono); font-size: .74rem; line-height: 1.4; letter-spacing: .02em; }
+.u-mails a { color: inherit; text-decoration: none; opacity: .6; }
+.u-mails a:first-child { opacity: 1; }
+.u-mails a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.u-sheet.has-mails { padding-bottom: calc(clamp(2.4rem,5.5vw,6rem) + 52px); }
+.u-contact.has-mails { padding-bottom: calc(clamp(2.6rem,6vw,6rem) + 52px); }
+.u-cover.has-mails { padding-bottom: calc(clamp(1.6rem,4vw,3rem) + 52px); }
+@media (max-width: 760px) { .u-mails { left: 1.6rem; right: auto; align-items: flex-start; } }
+
 @media print {
+  .u-slide.has-mails { padding-bottom: 28mm !important; }
+  .u-mails { right: 20mm; left: auto; height: 14mm; align-items: flex-end; font-size: 8pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { background: var(--canvas); margin: 0; }
   .pdf-btn { display: none !important; }
