@@ -280,7 +280,8 @@
     for (var i = 0; i < items.length; i += 6) {
       out += '<section class="pg p-shots"><header><h3>' + L("En capture, <i>sans retouche</i>", "Screenshots, <i>unedited</i>") + "</h3>" +
         '<p class="kicker">' + L("Profils et statistiques des plateformes", "Platform profiles and insights") + "</p></header>" +
-        '<div class="prints">' + items.slice(i, i + 6).map(function (it) {
+        // Hauteur des tirages : la plus grande qui laisse tenir toute la rangée dans la largeur.
+        '<div class="prints" style="--fh:' + Math.min(29, ((90.8 - 2.2 * (Math.min(6, items.length - i) - 1)) / Math.min(6, items.length - i)) * 16 / 9).toFixed(2) + 'cqw">' + items.slice(i, i + 6).map(function (it) {
           return '<figure><div class="frame"><img src="' + esc(it[0]) + '" alt="' + esc(it[1]) + '" loading="lazy"></div><figcaption>' + esc(it[1]) + "</figcaption></figure>";
         }).join("") + "</div></section>";
     }
@@ -292,6 +293,15 @@
     var brands = data.brands, rates = data.rates;
     if (!brands.length && !rates.length) return "";
     var left = "", right = "";
+    // Peu de tarifs (jamais publiés) : la page devient une liste de marques en grand, numérotée.
+    if (brands.length && !rates.length) {
+      var n = brands.length, rowsN = n <= 7 ? n : Math.ceil(n / 2), size = n <= 5 ? 4.2 : n <= 7 ? 3.4 : n <= 14 ? 2.6 : 2;
+      return '<section class="pg p-brands list"><div class="l"><p class="kicker">Collaborations</p><h3>' +
+        (EN ? "Brands that<i>trusted " + esc(firstName(data.name)) + "</i>" : "Ces marques<i>lui ont fait confiance</i>") + "</h3></div>" +
+        '<div class="r"><ol class="blist" style="--rows:' + rowsN + ";--bsize:" + size + 'cqw">' +
+        brands.slice(0, 20).map(function (b, i) { return "<li><span>" + (i < 9 ? "0" : "") + (i + 1) + "</span><b>" + esc(String(b.name).trim()) + "</b></li>"; }).join("") +
+        "</ol></div></section>";
+    }
     if (brands.length) {
       left = '<p class="kicker">Collaborations</p><h3>' + (EN ? "Brands that trusted " + esc(firstName(data.name)) : "Ces marques lui ont fait confiance") + "</h3>" +
         '<p class="credits' + (brands.length > 12 ? " long" : "") + '">' +

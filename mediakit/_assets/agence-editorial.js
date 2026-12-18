@@ -293,6 +293,15 @@
   function buildBrands() {
     var clients = (window.MK_AGENCY && window.MK_AGENCY.clients) || [];
     if (!clients.length) return "";
+    // Logos du site (/assets/clients/, blancs) : tels quels sur page sombre, passés en encre sur page claire.
+    var logos = clients.filter(function (b) { return b && has(b.file); });
+    if (logos.length >= 4) {
+      return '<section class="pg p-brands list ag"><div class="l"><p class="kicker">' + L("Partenaires", "Partners") + "</p>" +
+        "<h3>" + L("Ces marques<i>nous ont fait confiance</i>", "Brands that<i>have trusted us</i>") + "</h3></div>" +
+        '<div class="r"><div class="logos">' + logos.map(function (b) {
+          return '<div class="lg"><img src="/assets/clients/' + esc(b.file) + '" alt="' + esc(b.name) + '" loading="eager"></div>';
+        }).join("") + "</div></div></section>";
+    }
     return '<section class="pg p-brands one ag"><div class="l"><p class="kicker">' + L("Partenaires", "Partners") + "</p>" +
       "<h3>" + L("Ces marques nous ont fait confiance", "Brands that have trusted us") + "</h3>" +
       '<p class="credits' + (clients.length > 12 ? " long" : "") + '">' +
