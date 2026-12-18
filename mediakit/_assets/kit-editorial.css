@@ -114,6 +114,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .p-shots .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; box-shadow: 0 0 0 1px var(--soft); }
 .p-shots figcaption { font-size: .9cqw; color: var(--grey); letter-spacing: .02em; }
 
+/* Logos officiels des réseaux, devant leur nom (couleur du texte, aucun effet). */
+.pico { display: inline-block; width: .8em; height: .8em; margin-right: .38em; vertical-align: -.06em; flex: none; }
+.acc-id h4 .pico { font-style: normal; }
+
 /* ── 4 bis · Ses comptes : aperçu de profil et derniers posts ─────────────── */
 .p-accounts { padding: 4.4cqw 4.6cqw 3.2cqw; display: grid; grid-template-rows: auto 1fr; }
 .p-accounts header { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; margin-bottom: 2.4cqw; }
