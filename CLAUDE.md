@@ -73,17 +73,17 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   (Je suis une marque / Je suis créateur). Le widget Agence de l'iPhone n'a pas été touché.
 - **Bureau rangé, avec widgets** (2026-12-20, Marc : « pas avoir les yeux perdus », puis une photo de bureau
   Mac qu'il aime) : plus d'icônes éparpillées ni de fichiers isolés (doublon avec le dossier Documents et le
-  Dock). À gauche, le widget **Agence** (`.mw-ag`, noir uni : abonnés cumulés en grand, Instagram, TikTok,
+  Dock). À gauche, le widget **Agence** (`.mw-ag`, kaki `#4a4a36` depuis le 2026-12-20, choisi par Marc à la place du noir : abonnés cumulés en grand, Instagram, TikTok,
   créateurs, marques ; ouvre Résultats) et les 3 dossiers en ligne dessous (`gridPos()`). À droite, un fichier `.jpg`
   par créateur en grille de 3 colonnes (Marc a refusé 3 grands portraits tournants : « pourquoi que 3 »).
   Au centre, « trust the process. » dans le fond (`.wall::after`), tout en minuscules, en bordeaux très foncé
-  `#2b0406`, typo système grasse, lettres serrées (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « L'agence des créateurs sport & lifestyle » et deux tuiles façon widget
-  (`.dw-l` : noire « Je suis une marque », bordeaux « Je suis créateur » ; Marc a refusé la carte blanche). Sous 1 180 px de large : pas de
+  `#2b0406`, typo système grasse, lettres serrées (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « Talent managers & chefs de projet influence indépendants » (Marc, 2026-12-20 : ne plus dire « agence » ni « sport & lifestyle » dans l'accroche) et deux tuiles façon widget
+  (`.dw-l` : terre cuite `#8a4b36` « Je suis une marque », bordeaux « Je suis créateur » ; Marc a refusé la carte blanche). Sous 1 180 px de large : pas de
   widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
   de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
 - **Page 1 de l'iPhone réagencée** (2026-12-20, Marc : « logique, simple, réaliste d'un iPhone ») : widget moyen
   Agence noir (le même contenu que sur l'ordinateur, `AG_INNER`), puis deux petits widgets « Je suis une
-  marque » (noir) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
+  marque » (terre cuite) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
   en page 2 à la place du widget Résultats à barres (`W_STATS`, plus affiché : doublon avec Agence).
 - **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
   onglets bleu / orange / vert), Notes, Rappels (points à halo), Photos (8 pétales), Mail, Messages, et un
@@ -159,8 +159,8 @@ npm run build      # tsc absent : vite build seul, dist/
   fondateurs** (historique git : commits `e3f4784`→`4a7126c`). **Ne pas recolorer** sans
   instruction explicite, et **montrer une capture avant de déployer** tout changement visuel.
 - « Trust The Process. » — le deuxième T MAJUSCULE (initiales = TTP), effet machine à écrire :
-  vit désormais dans l'animation d'ouverture (`Intro.jsx`). Titre de l'accueil : « L'agence des
-  créateurs sport & lifestyle. »
+  vit désormais dans l'animation d'ouverture (`Intro.jsx`). Accroche de l'accueil : « Talent managers &
+  chefs de projet influence indépendants » (plus « agence », décision Marc 2026-12-20).
 - Navbar : logo seul (pas de texte « TTP Creators »).
 - Vocabulaire : dire **« créateurs »** (masculin générique), jamais « créatrices », dans tous
   les textes visibles du site (décision Marc 2026-09-29 — garder une image ouverte du roster).

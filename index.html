@@ -146,7 +146,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 /* ───────── Fond d'écran ───────── */
 /* petite image agrandie puis floutée : quelques Ko au lieu d'une grande photo */
 .wall{position:fixed;inset:0;background:#8a7a71}
-.wall::after{content:"trust the process.";position:absolute;left:0;right:0;top:37%;transform:translateY(-50%);text-align:center;font:700 clamp(56px,6.3vw,136px)/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em;color:#f1ede6;white-space:nowrap;pointer-events:none}
+.wall::after{content:"trust the process.";position:absolute;left:0;right:0;top:37%;transform:translateY(-50%);text-align:center;font:700 clamp(56px,6.3vw,136px)/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.075em;color:#f1ede6;white-space:nowrap;pointer-events:none}
 body.wall-light .wall::after{color:#2b0406}
 @media (max-width:720px){.wall::after{content:none}}
 
@@ -201,12 +201,12 @@ body.fullscreen .desk{visibility:hidden}
 .dw-s{margin-top:4px;font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums}
 body:not(.wall-light) .dw-t,body:not(.wall-light) .dw-s{color:rgba(255,255,255,.7)}
 .dw-l{margin-top:22px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.dw-l button{height:124px;padding:14px 16px 15px;border-radius:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#111113;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.12);transition:transform .15s}
+.dw-l button{height:124px;padding:14px 16px 15px;border-radius:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#8a4b36;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.12);transition:transform .15s}
 .dw-l button.alt{background:#3d0000}
-.iw.mw-ag{display:flex;flex-direction:column;background:#111113;color:#fff;padding:12px 15px 13px}
+.iw.mw-ag{display:flex;flex-direction:column;background:#4a4a36;color:#fff;padding:12px 15px 13px}
 .iw.mw-ag .t>span:first-child b{font-size:30px;margin-top:1px}
 .iw.mw-ag .row b{font-size:13px}
-.iw.pw-t{display:flex;flex-direction:column;justify-content:space-between;padding:13px 14px 14px;background:#111113;color:#fff}
+.iw.pw-t{display:flex;flex-direction:column;justify-content:space-between;padding:13px 14px 14px;background:#8a4b36;color:#fff}
 .iw.pw-t.alt{background:#3d0000}
 .iw.pw-t .v b{font-size:16px;line-height:1.15}
 .dw-l .k,.pw-t .k{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)}
@@ -221,7 +221,7 @@ body:not(.wall-light) .dw-t,body:not(.wall-light) .dw-s{color:rgba(255,255,255,.
 .dwg-l{left:24px;grid-template-columns:338px}
 .mw{position:relative;height:158px;border-radius:22px;overflow:hidden;text-align:left;display:flex;flex-direction:column;background:#fff;color:#1d1d1f;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.1);transition:transform .15s}
 .mw:active{transform:scale(.98)}
-.mw-ag{background:#111113;color:#fff;padding:14px 16px 15px;justify-content:space-between}
+.mw-ag{background:#4a4a36;color:#fff;padding:14px 16px 15px;justify-content:space-between}
 .mw-ag .t{display:flex;justify-content:space-between;align-items:flex-start}
 .mw-ag small{font-size:12px;font-weight:600}
 .mw-ag .t>span:first-child b{display:block;margin-top:2px;font-size:42px;font-weight:300;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
@@ -987,7 +987,7 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
      Le script de la page la retire dès le démarrage : rien de caché ne reste dans la page affichée.
      Chiffres, créateurs et marques : réécrits à chaque déploiement par scripts/bureau_donnees.py. -->
 <main id="texte" hidden>
-  <h1>TTP Creators, l'agence des créateurs sport &amp; lifestyle</h1>
+  <h1>TTP Creators, talent managers &amp; chefs de projet influence indépendants</h1>
   <p>Talent management entre Lyon et Genève, depuis 2022. Un créateur n'est pas une audience : c'est une marque. On construit une identité qui dure, pas des pics de vues.</p>
   <h2>Services</h2>
   <ul>
@@ -1099,12 +1099,12 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   <div class="who">
     <img class="av" src="assets/ttp-icon.png" alt="">
     <div class="nm">TTP Creators</div>
-    <div class="tg">L’agence des créateurs sport &amp; lifestyle</div>
+    <div class="tg">Talent managers &amp; chefs de projet influence indépendants</div>
     <button class="pw" id="pw" aria-label="Entrer"><span id="pwText"></span><span class="go" id="pwGo"></span></button>
     <small><span class="click">Cliquez pour entrer</span><span class="touch">Touchez pour entrer</span></small>
   </div>
   <div class="lock-ios">
-    <div class="lk-tag">L’agence des créateurs<br>sport &amp; lifestyle</div>
+    <div class="lk-tag">Talent managers &amp; chefs de projet<br>influence indépendants</div>
     <div class="lk-notif"><img src="assets/ttp-icon.png" alt=""><div><b>TTP Creators</b><br><span id="lkText"></span></div><time>maintenant</time></div>
     <button class="lk-enter" type="button">Entrer</button>
     <span class="lk-swipe">ou balayez vers le haut</span>
@@ -1341,7 +1341,7 @@ function viewerHTML(c) {
 }
 const servicesHTML = () => `<div class="pdf"><div class="page"><p class="eyebrow">TTP Creators</p><h1>Services</h1><p class="lead">Une seule équipe, de la stratégie au contrat. Stratégie, production, négociation : tout se passe en interne.</p>${SERVICES.map((s, i) => `<div class="svc"><span class="n">0${i + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="chips">${s[2].map(t => `<span>${t}</span>`).join('')}</div></div></div>`).join('')}</div></div>`;
 const methodeHTML = () => `<div class="doc"><h1>Trust The Process.</h1>${STEPS.map((s, i) => `<p><b>${i + 1}. ${s[0]}</b><br>${s[1]}</p>`).join('')}</div>`;
-const histoireHTML = () => `<div class="doc"><h1>Notre histoire</h1><p>L'agence des créateurs sport &amp; lifestyle, entre Lyon et Genève. Un créateur n'est pas une audience : c'est une marque. On construit une identité qui dure, pas des pics de vues.</p><div class="team"><figure><img src="assets/about/marc.webp" alt=""><figcaption><b>Marc</b><span>Cofondateur</span></figcaption></figure><figure><img src="assets/about/gianni.webp" alt=""><figcaption><b>Gianni</b><span>Cofondateur</span></figcaption></figure></div><h2>2022 · TTP Agency</h2><p>Naissance de l'agence de communication : stratégie de marque, création et campagnes.</p><h2>Aujourd'hui · TTP Creators</h2><p>Le talent management comme évidence : les créateurs au cœur des marques.</p></div>`;
+const histoireHTML = () => `<div class="doc"><h1>Notre histoire</h1><p>Talent managers &amp; chefs de projet influence indépendants, entre Lyon et Genève. Un créateur n'est pas une audience : c'est une marque. On construit une identité qui dure, pas des pics de vues.</p><div class="team"><figure><img src="assets/about/marc.webp" alt=""><figcaption><b>Marc</b><span>Cofondateur</span></figcaption></figure><figure><img src="assets/about/gianni.webp" alt=""><figcaption><b>Gianni</b><span>Cofondateur</span></figcaption></figure></div><h2>2022 · TTP Agency</h2><p>Naissance de l'agence de communication : stratégie de marque, création et campagnes.</p><h2>Aujourd'hui · TTP Creators</h2><p>Le talent management comme évidence : les créateurs au cœur des marques.</p></div>`;
 // date du dernier relevé des données (bloc ttp-data, réécrit à chaque déploiement)
 const dateMaj = () => { const d = DATA.maj ? new Date(DATA.maj) : null; return d && !isNaN(d) ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(d) : 'dernier déploiement'; };
 function resultatsHTML() {
@@ -1995,7 +1995,7 @@ const dsel = new Set();
 const dw = document.createElement('div');
 dw.className = 'dw';
 const dwChev = '<svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>';
-dw.innerHTML = `<p class="dw-t">L’agence des créateurs sport &amp; lifestyle</p><p class="dw-s">${CREATORS.length} créateurs suivis par ${fmtK(TOTAL)} d’abonnés</p><div class="dw-l"><button data-open="marque"><span class="k">Marques${dwChev}</span><span class="v"><b>Je suis une marque</b>Proposer une collab</span></button><button class="alt" data-open="createur"><span class="k">Créateurs${dwChev}</span><span class="v"><b>Je suis créateur</b>Candidater à l’agence</span></button></div>`;
+dw.innerHTML = `<p class="dw-t">Talent managers &amp; chefs de projet influence indépendants</p><p class="dw-s">${CREATORS.length} créateurs suivis par ${fmtK(TOTAL)} d’abonnés</p><div class="dw-l"><button data-open="marque"><span class="k">Marques${dwChev}</span><span class="v"><b>Je suis une marque</b>Proposer une collab</span></button><button class="alt" data-open="createur"><span class="k">Créateurs${dwChev}</span><span class="v"><b>Je suis créateur</b>Candidater à l’agence</span></button></div>`;
 desk.appendChild(dw);
 // Widgets du bureau façon Mac (Marc, 2026-12-20, d'après une photo de bureau qu'il aime) : à gauche le
 // widget Agence (noir uni, chiffres par réseau). À droite : un fichier .jpg par créateur, en grille
