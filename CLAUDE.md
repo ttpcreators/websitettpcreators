@@ -71,6 +71,12 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   collabs », « À jour »), les trois chiffres alignés et les deux boutons pilule dans le widget du bureau
   (`.dw`). Le widget est une phrase, une ligne de chiffres en gris et deux lignes à chevron
   (Je suis une marque / Je suis créateur). Le widget Agence de l'iPhone n'a pas été touché.
+- **Bureau rangé** (2026-12-20, Marc : « pas avoir les yeux perdus ») : plus d'icônes éparpillées. Trois blocs
+  (`gridPos()`, `g` dans `FILES`) : dossiers en colonne à gauche, documents sur 2 colonnes à côté, photos des
+  créateurs en grille de 3 colonnes à droite. Au centre, « Trust The Process. » en grand serif ton sur ton
+  dans le fond (`.wall::after`, Instrument Serif des media kits, masqué sur téléphone) et le widget juste
+  dessous. Une icône déplacée à la main garde sa place (`f.free`). La notification de bienvenue est retirée
+  (elle recouvrait les photos et renvoyait « en bas de l'écran »).
 - **Résultats** : barres réseaux en couleurs pleines (bordeaux / encre), « Univers du roster » en liste
   à barres, « Temps forts » en cartes (chiffre en grand). Pas de dégradés de marque, pas de pastilles.
 - **Calendrier** : uniquement des dates publiques, recalculées chaque année dans la page (temps

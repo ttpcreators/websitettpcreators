@@ -146,6 +146,10 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 /* ───────── Fond d'écran ───────── */
 /* petite image agrandie puis floutée : quelques Ko au lieu d'une grande photo */
 .wall{position:fixed;inset:0;background:#8a7a71}
+@font-face{font-family:"Instrument Serif";src:url(/mediakit/_assets/instrument-serif-normal.woff2) format("woff2");font-display:swap}
+.wall::after{content:"Trust The Process.";position:absolute;left:0;right:0;top:37%;transform:translateY(-50%);text-align:center;font:400 clamp(72px,8.4vw,170px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none}
+body.wall-light .wall::after{color:rgba(61,0,0,.08)}
+@media (max-width:720px){.wall::after{content:none}}
 
 /* ───────── Barre des menus ───────── */
 .menubar{position:fixed;top:0;left:0;right:0;height:var(--mb-h);display:flex;align-items:center;gap:1px;padding:0 6px;z-index:9000;background:var(--menubar-bg);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);color:var(--menubar-text);box-shadow:0 .5px 0 rgba(0,0,0,.12);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
@@ -188,12 +192,12 @@ body.fullscreen .desk{visibility:hidden}
 .file .ic{width:70px;height:70px;display:grid;place-items:center;border-radius:7px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .file .ic svg{width:64px;height:64px}
 .file .ph{width:54px;height:66px;object-fit:cover;border:2px solid #fff;border-radius:1px}
-.file .nm{font-size:12px;font-weight:500;line-height:1.22;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.35);padding:1px 5px;border-radius:4px;text-align:center;max-width:96px;word-break:break-word}
+.file .nm{font-size:12px;font-weight:500;line-height:1.22;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.35);padding:1px 2px;border-radius:4px;text-align:center;max-width:96px;word-break:break-word}
 .file.sel .ic{background:rgba(0,0,0,.28)}
 .file.sel .nm{background:#0a64d6;text-shadow:none}
 .file.drag{opacity:.85;z-index:5}
 /* widget du bureau : portes d'entrée marque / créateur */
-.dw{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:320px;padding:16px 16px 4px;border-radius:16px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);color:#1d1d1f;display:flex;flex-direction:column;z-index:1}
+.dw{position:absolute;left:50%;top:50%;transform:translateX(-50%);width:360px;padding:16px 16px 4px;border-radius:16px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);color:#1d1d1f;display:flex;flex-direction:column;z-index:1}
 .dw-t{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.2px;text-wrap:balance}
 .dw-s{margin-top:4px;font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums}
 .dw-l{margin-top:12px;display:flex;flex-direction:column}
@@ -201,6 +205,7 @@ body.fullscreen .desk{visibility:hidden}
 .dw-l button svg{width:7px;height:12px;fill:none;stroke:#a1a1a6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s,transform .15s}
 .dw-l button:hover{color:#3d0000}
 .dw-l button:hover svg{stroke:#3d0000;transform:translateX(2px)}
+@media (max-width:1100px){.dw{top:auto;bottom:96px;width:320px}}
 @media (max-height:640px){.dw{display:none}}
 
 /* Portes d'entrée marque / créateur */
@@ -1928,20 +1933,28 @@ function folderHTML(k) {
 
 /* ═════════ Bureau ═════════ */
 const desk = $('#desk');
-const SLOTS = [[22, 3], [33, 15], [24, 34], [35, 46], [24, 66], [66, 4], [77, 10], [88, 3], [64, 30], [88, 28], [76, 44], [46, 3]];
+// Bureau rangé (Marc, 2026-12-20 : « pas avoir les yeux perdus ») : trois blocs alignés, plus d'icônes
+// éparpillées. g = [bloc, rang] : F = dossiers (colonne de gauche), D = documents (2 colonnes à côté),
+// P = photos des créateurs (grille de 3 colonnes à droite). Le centre reste libre pour le widget.
 const FILES = [
-  { id: 'loc:talents', label: 'Talents', fold: 'talents', type: 'Dossier', x: 1.5, y: 2 },
-  { id: 'loc:marques', label: 'Marques', fold: 'marques', type: 'Dossier', x: 1.5, y: 25 },
-  { id: 'loc:documents', label: 'Documents', fold: 'documents', type: 'Dossier', x: 1.5, y: 48 },
-  { id: 'methode', label: 'Méthode.txt', svg: ICON.txt, type: 'Texte', x: 3, y: 72 },
-  { id: 'services', label: 'Services.pdf', svg: ICON.pdf, type: 'PDF', x: 14.5, y: 11 },
-  { id: 'roster', label: 'Roster agence.pdf', svg: ICON.pdf, type: 'PDF', x: 14.5, y: 31 },
-  { id: 'resultats', label: 'Résultats', svg: ICON.sheet, type: 'Tableur', x: 14.5, y: 51 },
-  { id: 'histoire', label: 'Notre histoire', svg: ICON.doc, type: 'Document', x: 88, y: 70 },
-  { id: 'contact', label: 'TTP Creators.vcf', svg: ICON.vcf, type: 'Fiche', x: 79, y: 78 },
-  { id: 'rejoindre', label: 'Candidater (créateurs)', svg: ICON.form, type: 'Formulaire', x: 70, y: 78 },
-  ...CREATORS.slice(0, SLOTS.length).map((c, i) => ({ id: c.id, label: c.file, img: c.icon, type: 'Photo', x: SLOTS[i][0], y: SLOTS[i][1], ql: { title: c.name, img: c.photo, open: c.id } })),
+  { id: 'loc:talents', label: 'Talents', fold: 'talents', type: 'Dossier', g: ['F', 0] },
+  { id: 'loc:marques', label: 'Marques', fold: 'marques', type: 'Dossier', g: ['F', 1] },
+  { id: 'loc:documents', label: 'Documents', fold: 'documents', type: 'Dossier', g: ['F', 2] },
+  { id: 'services', label: 'Services.pdf', svg: ICON.pdf, type: 'PDF', g: ['D', 0] },
+  { id: 'roster', label: 'Roster agence.pdf', svg: ICON.pdf, type: 'PDF', g: ['D', 1] },
+  { id: 'resultats', label: 'Résultats', svg: ICON.sheet, type: 'Tableur', g: ['D', 2] },
+  { id: 'methode', label: 'Méthode.txt', svg: ICON.txt, type: 'Texte', g: ['D', 3] },
+  { id: 'histoire', label: 'Notre histoire', svg: ICON.doc, type: 'Document', g: ['D', 4] },
+  { id: 'rejoindre', label: 'Candidater (créateurs)', svg: ICON.form, type: 'Formulaire', g: ['D', 5] },
+  { id: 'contact', label: 'TTP Creators.vcf', svg: ICON.vcf, type: 'Fiche', g: ['D', 6] },
+  ...CREATORS.slice(0, 12).map((c, i) => ({ id: c.id, label: c.file, img: c.icon, type: 'Photo', g: ['P', i], ql: { title: c.name, img: c.photo, open: c.id } })),
 ];
+function gridPos(f, r) {
+  const [z, i] = f.g;
+  if (z === 'F') return [20, 16 + i * 138];
+  if (z === 'D') return [152 + (i % 2) * 104, 16 + (i >> 1) * 112];
+  return [r.width - 116 - (2 - i % 3) * 100, 16 + Math.floor(i / 3) * 108];
+}
 const fileEls = [];
 const dsel = new Set();
 // widget du bureau (ordinateur) : les deux portes d'entrée, toujours visibles
@@ -1952,7 +1965,7 @@ dw.innerHTML = `<p class="dw-t">L’agence des créateurs sport &amp; lifestyle<
 desk.appendChild(dw);
 function layoutDesk() {
   const r = desk.getBoundingClientRect();
-  fileEls.forEach(({ el, f }) => { el.style.left = (f.x / 100 * (r.width - 96)) + 'px'; el.style.top = (f.y / 100 * (r.height - 190)) + 'px'; });
+  fileEls.forEach(({ el, f }) => { const [x, y] = f.free ? [f.x / 100 * (r.width - 96), f.y / 100 * (r.height - 190)] : gridPos(f, r); el.style.left = x + 'px'; el.style.top = y + 'px'; });
 }
 function selDesk(id, add = false) {
   if (!add) dsel.clear();
@@ -1988,7 +2001,7 @@ FILES.forEach(f => {
     const up = ev => {
       removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
       const r = desk.getBoundingClientRect();
-      group.forEach(g => { g.o.el.classList.remove('drag'); g.o.f.x = g.o.el.offsetLeft / (r.width - 96) * 100; g.o.f.y = g.o.el.offsetTop / (r.height - 190) * 100; });
+      group.forEach(g => { g.o.el.classList.remove('drag'); g.o.f.free = true; g.o.f.x = g.o.el.offsetLeft / (r.width - 96) * 100; g.o.f.y = g.o.el.offsetTop / (r.height - 190) * 100; });
       if (!moved && ev.pointerType === 'touch') openWin(f.id);
     };
     addEventListener('pointermove', mv); addEventListener('pointerup', up);
@@ -2022,7 +2035,7 @@ function tidy(byType) {
     const col = Math.floor(i / per), row = i % per;
     const left = r.width - 106 - col * 100, top = 10 + row * 106;
     o.el.style.left = left + 'px'; o.el.style.top = top + 'px';
-    o.f.x = left / (r.width - 96) * 100; o.f.y = top / (r.height - 190) * 100;
+    o.f.free = true; o.f.x = left / (r.width - 96) * 100; o.f.y = top / (r.height - 190) * 100;
   });
 }
 const selectAll = () => { fileEls.forEach(({ f }) => dsel.add(f.id)); selDesk(null, true); };
@@ -2392,7 +2405,6 @@ function unlock() {
   lock.classList.add('out');
   store.set('ttp-unlocked', '1');
   try { sessionStorage.setItem('ttp-dock-seen', '1'); } catch (e) {}
-  if (!isPhone() && !store.get('ttp-notif-seen')) setTimeout(() => { notify('Bienvenue chez TTP Creators', 'Marque ou créateur ? Choisissez votre porte d’entrée en bas de l’écran.', () => openWin('marque')); }, 700);
 }
 function lockScreen() { hideMenu(); closePanels(); closeSpot(); lock.classList.remove('out'); typeTagline(); }
 lock.addEventListener('click', unlock);
@@ -2483,7 +2495,6 @@ tick(); setInterval(tick, 10000);
 // Plus d'écran verrouillé à l'arrivée (demande de Marc, 2026-12-02) : on arrive directement sur le
 // bureau / l'écran d'accueil. L'écran verrouillé reste accessible par le menu (Verrouiller l'écran).
 store.set('ttp-unlocked', '1');
-if (!isPhone() && !store.get('ttp-notif-seen')) setTimeout(() => { notify('Bienvenue chez TTP Creators', 'Marque ou créateur ? Choisissez votre porte d’entrée en bas de l’écran.', () => openWin('marque')); }, 700);
 const ANCRES = { contact: 'contact', services: 'services', method: 'methode', methode: 'methode', roster: 'loc:talents', talents: 'loc:talents', marques: 'loc:marques', clients: 'loc:marques', resultats: 'resultats', stats: 'resultats', story: 'histoire', histoire: 'histoire', about: 'histoire', rejoindre: 'rejoindre', calendrier: 'agenda' };
 const ouvrirAncre = () => { const a = ANCRES[location.hash.slice(1).toLowerCase()]; if (a) { clearTimeout(typing); unlock(); openWin(a); } };
 ouvrirAncre();
