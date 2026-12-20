@@ -76,6 +76,11 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   à droite. Plus de fichiers isolés sur le bureau (Services.pdf, Méthode.txt…) : doublon avec le dossier
   Documents et le Dock, retirés à la demande de Marc. **Dock aux mesures du Mac** : case de 62 px, icône à
   81 % (marge transparente comme les icônes macOS), ombre portée, point d'app ouverte dans la marge. Au centre, « Trust The Process. » en grand serif ton sur ton
+- **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
+  onglets bleu / orange / vert), Notes, Rappels (points à halo), Photos (8 pétales), Mail, Messages, et un
+  Calendrier du Dock à bandeau rouge avec le mois (`calIconMac()` ; l'iPhone garde `calIcon()`). Toujours
+  dessinées en code, jamais les fichiers d'Apple. Les dégradés et masques partagés vont dans le bloc `<defs>`
+  global (à côté de `aNotes`) : définis dans une icône du Dock, ils ne s'affichent pas sur iPhone.
   dans le fond (`.wall::after`, Instrument Serif des media kits, masqué sur téléphone) et le widget juste
   dessous. Une icône déplacée à la main garde sa place (`f.free`). La notification de bienvenue est retirée
   (elle recouvrait les photos et renvoyait « en bas de l'écran »).
