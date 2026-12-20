@@ -81,6 +81,10 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   (`.dw-l` : noire « Je suis une marque », bordeaux « Je suis créateur » ; Marc a refusé la carte blanche). Sous 1 180 px de large : pas de
   widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
   de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
+- **Page 1 de l'iPhone réagencée** (2026-12-20, Marc : « logique, simple, réaliste d'un iPhone ») : widget moyen
+  Agence noir (le même contenu que sur l'ordinateur, `AG_INNER`), puis deux petits widgets « Je suis une
+  marque » (noir) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
+  en page 2 à la place du widget Résultats à barres (`W_STATS`, plus affiché : doublon avec Agence).
 - **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
   onglets bleu / orange / vert), Notes, Rappels (points à halo), Photos (8 pétales), Mail, Messages, et un
   Calendrier du Dock à bandeau rouge avec le mois (`calIconMac()` ; l'iPhone garde `calIcon()`). Toujours

@@ -203,10 +203,16 @@ body:not(.wall-light) .dw-t,body:not(.wall-light) .dw-s{color:rgba(255,255,255,.
 .dw-l{margin-top:22px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .dw-l button{height:124px;padding:14px 16px 15px;border-radius:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#111113;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.12);transition:transform .15s}
 .dw-l button.alt{background:#3d0000}
-.dw-l .k{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)}
-.dw-l .k svg{width:7px;height:12px;fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s,stroke .15s}
-.dw-l .v{display:flex;flex-direction:column;gap:2px;font-size:12px;color:rgba(255,255,255,.6)}
-.dw-l .v b{font-size:17px;font-weight:600;letter-spacing:-.2px;color:#fff}
+.iw.mw-ag{display:flex;flex-direction:column;background:#111113;color:#fff;padding:12px 15px 13px}
+.iw.mw-ag .t>span:first-child b{font-size:30px;margin-top:1px}
+.iw.mw-ag .row b{font-size:13px}
+.iw.pw-t{display:flex;flex-direction:column;justify-content:space-between;padding:13px 14px 14px;background:#111113;color:#fff}
+.iw.pw-t.alt{background:#3d0000}
+.iw.pw-t .v b{font-size:16px;line-height:1.15}
+.dw-l .k,.pw-t .k{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)}
+.dw-l .k svg,.pw-t .k svg{width:7px;height:12px;fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s,stroke .15s}
+.dw-l .v,.pw-t .v{display:flex;flex-direction:column;gap:2px;font-size:12px;color:rgba(255,255,255,.6)}
+.dw-l .v b,.pw-t .v b{font-size:17px;font-weight:600;letter-spacing:-.2px;color:#fff}
 .dw-l button:hover{transform:translateY(-2px)}
 .dw-l button:hover .k svg{stroke:#fff;transform:translateX(2px)}
 .dw-l button:active{transform:scale(.98)}
@@ -1996,7 +2002,8 @@ desk.appendChild(dw);
 // (Marc a refusé 3 grands portraits : on ne comprend pas pourquoi 3 seulement).
 const dwgL = document.createElement('div');
 dwgL.className = 'dwg dwg-l';
-dwgL.innerHTML = `<button class="mw mw-ag" data-open="resultats" aria-label="Résultats de l’agence"><span class="t"><span><small>TTP Creators</small><b>${fmtK(TOTAL)}</b></span><span class="r"><b>Abonnés cumulés</b>Lyon · Genève</span></span><span class="row">${[['Instagram', fmtK(NET.instagram)], ['TikTok', fmtK(NET.tiktok)], ['Créateurs', CREATORS.length], ['Marques', MARQUES.length]].map(([l, v]) => `<span>${l}<b>${v}</b></span>`).join('')}</span></button>`;
+const AG_INNER = `<span class="t"><span><small>TTP Creators</small><b>${fmtK(TOTAL)}</b></span><span class="r"><b>Abonnés cumulés</b>Lyon · Genève</span></span><span class="row">${[['Instagram', fmtK(NET.instagram)], ['TikTok', fmtK(NET.tiktok)], ['Créateurs', CREATORS.length], ['Marques', MARQUES.length]].map(([l, v]) => `<span>${l}<b>${v}</b></span>`).join('')}</span>`;
+dwgL.innerHTML = `<button class="mw mw-ag" data-open="resultats" aria-label="Résultats de l’agence">${AG_INNER}</button>`;
 desk.appendChild(dwgL);
 function layoutDesk() {
   const r = desk.getBoundingClientRect();
@@ -2452,14 +2459,17 @@ const topCreators = [...CREATORS].sort((a, b) => K(b.fans) - K(a.fans));
 const nIG = CREATORS.filter(c => c.nets.some(n => n[0] === 'instagram')).length;
 const nTT = CREATORS.filter(c => c.nets.some(n => n[0] === 'tiktok')).length;
 const calEvRow = e => `<span class="cal-ev"><i style="background:${AG_COLORS[e.k]}"></i><span><b>${esc(e.title)}</b><small>${esc(agWhen(e))}</small></span></span>`;
-const W_AGENCE = `<div class="iw-wrap med"><div class="iw iw-agence"><button class="ag-top" data-open="resultats"><span class="ag-h"><img src="assets/ttp-icon.png" alt=""><b>TTP Creators</b><small>Lyon · Genève</small></span><span class="ag-g">${[[fmtK(TOTAL), 'abonnés'], [String(CREATORS.length), 'créateurs'], [String(MARQUES.length), 'marques']].map(([v, l]) => `<span class="ag-k"><b>${v}</b><small>${l}</small></span>`).join('')}</span></button><span class="ag-cta"><button data-open="marque">Je suis une marque</button><button class="alt" data-open="createur">Je suis créateur</button></span></div><span class="wlabel">Agence</span></div>`;
+// Page 1 de l'iPhone (Marc, 2026-12-20 : « logique, simple, réaliste d'un iPhone ») : qui est l'agence
+// (widget moyen), puis marque ou créateur (deux petits widgets), puis les apps. Mêmes tuiles que l'ordinateur.
+const W_AGENCE = `<div class="iw-wrap med"><button class="iw mw-ag" data-open="resultats" aria-label="Résultats de l’agence">${AG_INNER}</button><span class="wlabel">Agence</span></div>`;
+const W_PORTES = [['marque', '', 'Marques', 'Je suis une marque', 'Proposer une collab'], ['createur', ' alt', 'Créateurs', 'Je suis créateur', 'Candidater à l’agence']].map(([id, cls, k, t, sub]) => `<div class="iw-wrap"><button class="iw pw-t${cls}" data-open="${id}"><span class="k">${k}${dwChev}</span><span class="v"><b>${t}</b>${sub}</span></button><span class="wlabel">${k}</span></div>`).join('');
 const W_FOLDS = `<div class="iw-wrap med"><div class="iw iw-folds">${['talents', 'marques', 'documents'].map(k => `<button class="fb" data-open="loc:${k}">${folderHTML(k)}<b>${FOLD_NAMES[k]}</b><small>${foldSub(k)}</small></button>`).join('')}</div><span class="wlabel">Dossiers</span></div>`;
 const W_NEXT = `<div class="iw-wrap med"><button class="iw iw-next" data-open="agenda"><h3>À venir<small>Temps forts · réservations · sport</small></h3>${agUpcoming(3).map(calEvRow).join('')}</button><span class="wlabel">Calendrier</span></div>`;
 const W_STATS = `<div class="iw-wrap med"><button class="iw iw-stocks" data-open="resultats">${[['Roster TTP', `${CREATORS.length} créateurs`, TOTAL], ['Instagram', `${nIG} créateurs`, NET.instagram], ['TikTok', `${nTT} créateurs`, NET.tiktok]].map(([l, s, v]) => `<span class="st-row"><span class="st-l"><b>${l}</b><small>${s}</small></span><span class="st-bar"><i style="width:${(v / TOTAL * 100).toFixed(0)}%"></i></span><span class="st-v">${fmtK(v)}</span></span>`).join('')}</button><span class="wlabel">Résultats</span></div>`;
 const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>À la une</small><b></b></span></button><span class="wlabel">À la une</span></div>`;
 $('#phPages').innerHTML = [
-  W_AGENCE + phApp('agenda', 'Calendrier', calIcon()) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Méthode', iosIcon('methode')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('roster', 'Roster', iosIcon('roster')) + phApp('rejoindre', 'Candidater', iosIcon('rejoindre')) + W_FOLDS,
-  W_NEXT + W_STATS + phApp('histoire', 'Histoire', iosIcon('histoire')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin')),
+  W_AGENCE + W_PORTES + phApp('agenda', 'Calendrier', calIcon()) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Méthode', iosIcon('methode')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('roster', 'Roster', iosIcon('roster')) + phApp('rejoindre', 'Candidater', iosIcon('rejoindre')),
+  W_FOLDS + W_NEXT + phApp('histoire', 'Histoire', iosIcon('histoire')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin')),
   W_PHOTO + CREATORS.map(c => phApp(c.id, c.name.split(' ')[0], `<img class="ico sq" src="${esc(c.icon)}" alt="" loading="lazy" decoding="async">`)).join(''),
 ].map(p => `<div class="ph-page">${p}</div>`).join('');
 $('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram'));
