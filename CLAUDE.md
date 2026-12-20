@@ -63,10 +63,14 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   fenêtres `marque` et `createur` (3 étapes + boutons : voir les créateurs, roster PDF, proposer une collab /
   candidater, services, méthode). « Rejoindre » s'appelle **Candidater**. Page 1 iPhone : Calendrier,
   Services, Méthode, Résultats, Roster, Candidater (plus d'icône Marques : le dossier Marques suffit).
-- **Fond d'écran** (2026-11-27) : dégradés « maillés » doux façon iPhone (`WALLS`). Par défaut **Perle**
-  (clair, blanc nacré rosé) ; aussi Aube (clair), Bordeaux et Encre (foncés). Sur un fond clair, la classe
-  `body.wall-light` passe les textes (icônes, bureau, barre d'état, écran verrouillé) en encre. Plus de
-  photo floutée.
+- **Fond d'écran** (2026-12-20) : couleurs **unies** (`WALLS`), plus de dégradés « maillés » (Marc : « ça fait
+  IA »). Par défaut **Papier** (`#f1ede6`) ; aussi Blanc, Bordeaux et Encre. Sur un fond clair, la classe
+  `body.wall-light` passe les textes (icônes, bureau, barre d'état, écran verrouillé) en encre. Pas de
+  photo floutée, pas de dégradé, pas de voile par-dessus.
+- **Ce qui « fait IA », retiré le 2026-12-20, à ne pas remettre** : les pastilles vertes (« Ouvert aux
+  collabs », « À jour »), les trois chiffres alignés et les deux boutons pilule dans le widget du bureau
+  (`.dw`). Le widget est une phrase, une ligne de chiffres en gris et deux lignes à chevron
+  (Je suis une marque / Je suis créateur). Le widget Agence de l'iPhone n'a pas été touché.
 - **Résultats** : barres réseaux en couleurs pleines (bordeaux / encre), « Univers du roster » en liste
   à barres, « Temps forts » en cartes (chiffre en grand). Pas de dégradés de marque, pas de pastilles.
 - **Calendrier** : uniquement des dates publiques, recalculées chaque année dans la page (temps
