@@ -71,11 +71,15 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   collabs », « À jour »), les trois chiffres alignés et les deux boutons pilule dans le widget du bureau
   (`.dw`). Le widget est une phrase, une ligne de chiffres en gris et deux lignes à chevron
   (Je suis une marque / Je suis créateur). Le widget Agence de l'iPhone n'a pas été touché.
-- **Bureau rangé** (2026-12-20, Marc : « pas avoir les yeux perdus ») : plus d'icônes éparpillées. Trois blocs
-  (`gridPos()`, `g` dans `FILES`) : dossiers en colonne à gauche, photos des créateurs en grille de 3 colonnes
-  à droite. Plus de fichiers isolés sur le bureau (Services.pdf, Méthode.txt…) : doublon avec le dossier
-  Documents et le Dock, retirés à la demande de Marc. **Dock aux mesures du Mac** : case de 62 px, icône à
-  81 % (marge transparente comme les icônes macOS), ombre portée, point d'app ouverte dans la marge. Au centre, « Trust The Process. » en grand serif ton sur ton
+- **Bureau rangé, avec widgets** (2026-12-20, Marc : « pas avoir les yeux perdus », puis une photo de bureau
+  Mac qu'il aime) : plus d'icônes éparpillées ni de fichiers isolés (doublon avec le dossier Documents et le
+  Dock). À gauche, le widget **Agence** (`.mw-ag`, noir uni : abonnés cumulés en grand, Instagram, TikTok,
+  créateurs, marques ; ouvre Résultats) et les 3 dossiers en ligne dessous (`gridPos()`). À droite, 3
+  **portraits de créateurs** (`.mw-ph`) qui changent un par un toutes les 5 s et ouvrent la fiche du créateur.
+  Au centre, « Trust The Process. » ton sur ton dans le fond (`.wall::after`, typo système grasse, lettres
+  serrées : Marc a refusé le serif) et le widget marque / créateur dessous. Sous 1 180 px de large : pas de
+  widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
+  de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
 - **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
   onglets bleu / orange / vert), Notes, Rappels (points à halo), Photos (8 pétales), Mail, Messages, et un
   Calendrier du Dock à bandeau rouge avec le mois (`calIconMac()` ; l'iPhone garde `calIcon()`). Toujours
