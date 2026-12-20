@@ -74,10 +74,11 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
 - **Bureau rangé, avec widgets** (2026-12-20, Marc : « pas avoir les yeux perdus », puis une photo de bureau
   Mac qu'il aime) : plus d'icônes éparpillées ni de fichiers isolés (doublon avec le dossier Documents et le
   Dock). À gauche, le widget **Agence** (`.mw-ag`, noir uni : abonnés cumulés en grand, Instagram, TikTok,
-  créateurs, marques ; ouvre Résultats) et les 3 dossiers en ligne dessous (`gridPos()`). À droite, 3
-  **portraits de créateurs** (`.mw-ph`) qui changent un par un toutes les 5 s et ouvrent la fiche du créateur.
+  créateurs, marques ; ouvre Résultats) et les 3 dossiers en ligne dessous (`gridPos()`). À droite, un fichier `.jpg`
+  par créateur en grille de 3 colonnes (Marc a refusé 3 grands portraits tournants : « pourquoi que 3 »).
   Au centre, « trust the process. » dans le fond (`.wall::after`), tout en minuscules, en bordeaux très foncé
-  `#2b0406`, typo système grasse, lettres serrées (choix de Marc : pas de serif, pas de ton sur ton) et le widget marque / créateur dessous. Sous 1 180 px de large : pas de
+  `#2b0406`, typo système grasse, lettres serrées (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « L'agence des créateurs sport & lifestyle » et deux tuiles façon widget
+  (`.dw-l` : noire « Je suis une marque », bordeaux « Je suis créateur » ; Marc a refusé la carte blanche). Sous 1 180 px de large : pas de
   widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
   de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
 - **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
