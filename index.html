@@ -494,14 +494,15 @@ a.netrow:active{background:var(--sidebar-sel)}
 .about .legal a:hover{color:var(--accent)}
 
 /* ───────── Dock ───────── */
-.dock{position:fixed;left:50%;bottom:5px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:3px;padding:4px 6px;border-radius:21px;background:var(--dock-bg);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--dock-border),0 0 0 .5px rgba(0,0,0,.18),0 12px 34px rgba(0,0,0,.2);z-index:8000;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.dock{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:0;padding:3px 5px;border-radius:23px;background:var(--dock-bg);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--dock-border),0 0 0 .5px rgba(0,0,0,.18),0 12px 34px rgba(0,0,0,.2);z-index:8000;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 body.fullscreen .dock{transform:translate(-50%,130%)}
-.dk{display:flex;align-items:flex-end;gap:3px}
-.di{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center}
+.dk{display:flex;align-items:flex-end;gap:0}
+.di{position:relative;width:62px;height:62px;flex:none;display:grid;place-items:center}
+.di>.icw,.di>.ico{width:81%;height:81%}
 .di .ico{width:100%;height:100%;border-radius:23%;display:grid;place-items:center;overflow:hidden}
 .di img.ico{object-fit:cover}
 /* icônes façon iPhone : forme « squircle » (arrondi continu), dégradé, pictogramme plein */
-.icw{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))}
+.icw{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .5px rgba(0,0,0,.35)) drop-shadow(0 2px 3px rgba(0,0,0,.22))}
 .ico.sq{-webkit-mask:var(--squircle) center/100% 100% no-repeat;mask:var(--squircle) center/100% 100% no-repeat;border-radius:0}
 .ico .g.w{width:58%;height:58%;color:#fff;stroke-width:1.9}
 .ico .gf{width:60%;height:60%;fill:#fff}
@@ -512,9 +513,9 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
 .di .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:7px;background:var(--tip-bg);color:var(--tip-text);font-size:13px;white-space:nowrap;box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .1s}
 .di .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--tip-bg)}
 .di:hover .tip{opacity:1}
-.di .dot{position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--dock-dot);opacity:0}
+.di .dot{position:absolute;bottom:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--dock-dot);opacity:0}
 .di.on .dot{opacity:1}
-.dsep{width:1px;align-self:stretch;margin:6px 5px;background:var(--dock-sep);flex:none}
+.dsep{width:1px;align-self:stretch;margin:9px 6px;background:var(--dock-sep);flex:none}
 .di.minw .ico{background:var(--win-bg);box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.2);border-radius:6px;place-items:stretch}
 .minw .mw-tb{height:16%;background:var(--tb-bg);border-bottom:1px solid var(--line)}
 .minw .mw-ph{width:100%;height:100%;object-fit:cover}
@@ -1934,25 +1935,18 @@ function folderHTML(k) {
 /* ═════════ Bureau ═════════ */
 const desk = $('#desk');
 // Bureau rangé (Marc, 2026-12-20 : « pas avoir les yeux perdus ») : trois blocs alignés, plus d'icônes
-// éparpillées. g = [bloc, rang] : F = dossiers (colonne de gauche), D = documents (2 colonnes à côté),
-// P = photos des créateurs (grille de 3 colonnes à droite). Le centre reste libre pour le widget.
+// éparpillées. g = [bloc, rang] : F = dossiers (colonne de gauche), P = photos des créateurs (grille de
+// 3 colonnes à droite). Le centre reste libre pour le widget. Pas de fichiers isolés : ils faisaient
+// doublon avec le dossier Documents et le Dock.
 const FILES = [
   { id: 'loc:talents', label: 'Talents', fold: 'talents', type: 'Dossier', g: ['F', 0] },
   { id: 'loc:marques', label: 'Marques', fold: 'marques', type: 'Dossier', g: ['F', 1] },
   { id: 'loc:documents', label: 'Documents', fold: 'documents', type: 'Dossier', g: ['F', 2] },
-  { id: 'services', label: 'Services.pdf', svg: ICON.pdf, type: 'PDF', g: ['D', 0] },
-  { id: 'roster', label: 'Roster agence.pdf', svg: ICON.pdf, type: 'PDF', g: ['D', 1] },
-  { id: 'resultats', label: 'Résultats', svg: ICON.sheet, type: 'Tableur', g: ['D', 2] },
-  { id: 'methode', label: 'Méthode.txt', svg: ICON.txt, type: 'Texte', g: ['D', 3] },
-  { id: 'histoire', label: 'Notre histoire', svg: ICON.doc, type: 'Document', g: ['D', 4] },
-  { id: 'rejoindre', label: 'Candidater (créateurs)', svg: ICON.form, type: 'Formulaire', g: ['D', 5] },
-  { id: 'contact', label: 'TTP Creators.vcf', svg: ICON.vcf, type: 'Fiche', g: ['D', 6] },
   ...CREATORS.slice(0, 12).map((c, i) => ({ id: c.id, label: c.file, img: c.icon, type: 'Photo', g: ['P', i], ql: { title: c.name, img: c.photo, open: c.id } })),
 ];
 function gridPos(f, r) {
   const [z, i] = f.g;
   if (z === 'F') return [20, 16 + i * 138];
-  if (z === 'D') return [152 + (i % 2) * 104, 16 + (i >> 1) * 112];
   return [r.width - 116 - (2 - i % 3) * 100, 16 + Math.floor(i / 3) * 108];
 }
 const fileEls = [];
@@ -2095,7 +2089,7 @@ function addMinTile(w) {
   return b;
 }
 // grossissement sous la souris
-const dockEl = $('#dock'), BASE = 52, MAX = 80, RANGE = 160;
+const dockEl = $('#dock'), BASE = 62, MAX = 94, RANGE = 180;
 dockEl.addEventListener('pointermove', e => {
   if (reduce || e.pointerType !== 'mouse') return;
   $$('.di', dockEl).forEach(el => {

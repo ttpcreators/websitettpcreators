@@ -72,8 +72,10 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   (`.dw`). Le widget est une phrase, une ligne de chiffres en gris et deux lignes à chevron
   (Je suis une marque / Je suis créateur). Le widget Agence de l'iPhone n'a pas été touché.
 - **Bureau rangé** (2026-12-20, Marc : « pas avoir les yeux perdus ») : plus d'icônes éparpillées. Trois blocs
-  (`gridPos()`, `g` dans `FILES`) : dossiers en colonne à gauche, documents sur 2 colonnes à côté, photos des
-  créateurs en grille de 3 colonnes à droite. Au centre, « Trust The Process. » en grand serif ton sur ton
+  (`gridPos()`, `g` dans `FILES`) : dossiers en colonne à gauche, photos des créateurs en grille de 3 colonnes
+  à droite. Plus de fichiers isolés sur le bureau (Services.pdf, Méthode.txt…) : doublon avec le dossier
+  Documents et le Dock, retirés à la demande de Marc. **Dock aux mesures du Mac** : case de 62 px, icône à
+  81 % (marge transparente comme les icônes macOS), ombre portée, point d'app ouverte dans la marge. Au centre, « Trust The Process. » en grand serif ton sur ton
   dans le fond (`.wall::after`, Instrument Serif des media kits, masqué sur téléphone) et le widget juste
   dessous. Une icône déplacée à la main garde sa place (`f.free`). La notification de bienvenue est retirée
   (elle recouvrait les photos et renvoyait « en bas de l'écran »).
