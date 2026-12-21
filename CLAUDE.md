@@ -161,6 +161,9 @@ npm run build      # tsc absent : vite build seul, dist/
 - « Trust The Process. » — le deuxième T MAJUSCULE (initiales = TTP), effet machine à écrire :
   vit désormais dans l'animation d'ouverture (`Intro.jsx`). Accroche de l'accueil : « Talent managers &
   chefs de projet influence indépendants » (plus « agence », décision Marc 2026-12-20).
+  Le 2026-12-21, « agence » a aussi quitté les libellés et menus de l'accueil (« Nous rejoindre »,
+  « Nous écrire », « Candidater », widget « TTP Creators ») ; il reste seulement dans la description
+  pour Google (SEO) et dans l'histoire de TTP Agency (2022).
 - Navbar : logo seul (pas de texte « TTP Creators »).
 - Vocabulaire : dire **« créateurs »** (masculin générique), jamais « créatrices », dans tous
   les textes visibles du site (décision Marc 2026-09-29 — garder une image ouverte du roster).
