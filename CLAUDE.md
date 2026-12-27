@@ -73,17 +73,17 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   (Je suis une marque / Je suis créateur). Le widget Agence de l'iPhone n'a pas été touché.
 - **Bureau rangé, avec widgets** (2026-12-20, Marc : « pas avoir les yeux perdus », puis une photo de bureau
   Mac qu'il aime) : plus d'icônes éparpillées ni de fichiers isolés (doublon avec le dossier Documents et le
-  Dock). À gauche, le widget **Agence** (`.mw-ag`, kaki `#4a4a36` depuis le 2026-12-20, choisi par Marc à la place du noir : abonnés cumulés en grand, Instagram, TikTok,
+  Dock). À gauche, le widget **Agence** (`.mw-ag`, blanc, texte bordeaux `#3d0000` depuis le 2026-12-27, choisi par Marc après le noir puis le kaki : abonnés cumulés en grand, Instagram, TikTok,
   créateurs, marques ; ouvre Résultats) et les 3 dossiers en ligne dessous (`gridPos()`). À droite, un fichier `.jpg`
   par créateur en grille de 3 colonnes (Marc a refusé 3 grands portraits tournants : « pourquoi que 3 »).
   Au centre, « trust the process. » dans le fond (`.wall::after`), tout en minuscules, en bordeaux très foncé
   `#2b0406`, typo système grasse, lettres serrées (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « Talent managers & chefs de projet influence indépendants » (Marc, 2026-12-20 : ne plus dire « agence » ni « sport & lifestyle » dans l'accroche) et deux tuiles façon widget
-  (`.dw-l` : terre cuite `#8a4b36` « Je suis une marque », bordeaux « Je suis créateur » ; Marc a refusé la carte blanche). Sous 1 180 px de large : pas de
+  (`.dw-l` : blanc à texte bordeaux « Je suis une marque », bordeaux plein « Je suis créateur », trio « Blanc + bordeaux » choisi par Marc le 2026-12-27 ; couleurs du texte par `--wb` / `--wk`). Sous 1 180 px de large : pas de
   widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
   de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
 - **Page 1 de l'iPhone réagencée** (2026-12-20, Marc : « logique, simple, réaliste d'un iPhone ») : widget moyen
-  Agence noir (le même contenu que sur l'ordinateur, `AG_INNER`), puis deux petits widgets « Je suis une
-  marque » (terre cuite) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
+  Agence blanc (le même contenu que sur l'ordinateur, `AG_INNER`), puis deux petits widgets « Je suis une
+  marque » (blanc) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
   en page 2 à la place du widget Résultats à barres (`W_STATS`, plus affiché : doublon avec Agence).
 - **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
   onglets bleu / orange / vert), Notes, Rappels (points à halo), Photos (8 pétales), Mail, Messages, et un
