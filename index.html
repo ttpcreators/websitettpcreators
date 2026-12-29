@@ -2222,16 +2222,16 @@ mbar.addEventListener('pointerleave', () => { if (!menuName) mbar.classList.remo
 /* ═════════ Centre de contrôle, widgets, notification ═════════ */
 // Fonds d'écran unis et simples (choix de Marc, 2026-11-27 : plus de photo floutée)
 // Fonds d'écran unis (Marc, 2026-12-20 : les dégradés « maillés » faisaient « fait par une IA »).
-// Papier par défaut ; textes en encre sur les fonds clairs (classe wall-light), en blanc sur les foncés.
+// Blanc par défaut (Marc, 2026-12-29) ; textes en encre sur les fonds clairs (classe wall-light), en blanc sur les foncés.
 const WALLS = [
+  { name: 'Blanc', light: true, bg: '#ffffff' },
   { name: 'Papier', light: true, bg: '#f1ede6' },
-  { name: 'Blanc', light: true, bg: '#fbfbfa' },
   { name: 'Bordeaux', light: false, bg: '#3d0000' },
   { name: 'Encre', light: false, bg: '#0b0b0d' },
 ];
-let wallIdx = Math.min(WALLS.length - 1, Math.max(0, +(store.get('ttp-wall4') || 0)));
+let wallIdx = Math.min(WALLS.length - 1, Math.max(0, +(store.get('ttp-wall5') || 0)));
 function setWall(i) {
-  wallIdx = i; store.set('ttp-wall4', i);
+  wallIdx = i; store.set('ttp-wall5', i);
   $('#wall').style.background = WALLS[i].bg; $('#lockBg').style.background = WALLS[i].bg;
   document.body.classList.toggle('wall-light', !!WALLS[i].light);
   if ($('#cc').classList.contains('on')) renderCC();

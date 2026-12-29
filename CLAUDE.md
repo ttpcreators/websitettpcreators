@@ -64,7 +64,7 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   candidater, services, méthode). « Rejoindre » s'appelle **Candidater**. Page 1 iPhone : Calendrier,
   Services, Méthode, Résultats, Roster, Candidater (plus d'icône Marques : le dossier Marques suffit).
 - **Fond d'écran** (2026-12-20) : couleurs **unies** (`WALLS`), plus de dégradés « maillés » (Marc : « ça fait
-  IA »). Par défaut **Papier** (`#f1ede6`) ; aussi Blanc, Bordeaux et Encre. Sur un fond clair, la classe
+  IA »). Par défaut **Blanc** pur (`#ffffff`, Marc le 2026-12-29 : il n'aimait pas le papier crème, « blanc mais + blanc ») ; aussi Papier (`#f1ede6`), Bordeaux et Encre. Sur un fond clair, la classe
   `body.wall-light` passe les textes (icônes, bureau, barre d'état, écran verrouillé) en encre. Pas de
   photo floutée, pas de dégradé, pas de voile par-dessus.
 - **Ce qui « fait IA », retiré le 2026-12-20, à ne pas remettre** : les pastilles vertes (« Ouvert aux
