@@ -776,6 +776,16 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   .phone .app .ico{width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
   .phone .app img.ico{object-fit:cover}
   .phone .lab{max-width:calc(var(--ic) + var(--hg) - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fold-ic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6.5%;padding:13%;width:100%;height:100%;border-radius:26%;background:rgba(120,120,128,.2);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);align-content:start}
+  .fold-ic i{display:block;aspect-ratio:1;border-radius:24%;overflow:hidden}
+  .phone .app.fold{width:var(--ic);justify-self:start}
+  .phone .app.fold .icw{filter:none;flex:none;width:var(--ic);height:var(--ic)}
+  .ph-fold{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 var(--hp);background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);opacity:0;transition:opacity .2s}
+  .ph-fold[hidden]{display:none}
+  .ph-fold.on{opacity:1}
+  .ph-fold>b{font-size:30px;font-weight:500;letter-spacing:-.4px;color:#1d1d1f}
+  .pf-grid{display:grid;grid-template-columns:repeat(3,var(--ic));gap:26px 30px;padding:30px;border-radius:38px;background:rgba(120,120,128,.18);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);transform:scale(.6);transition:transform .26s cubic-bezier(.2,.9,.25,1.1)}
+  .ph-fold.on .pf-grid{transform:none}
   .iw-wrap{grid-column:span 2;display:flex;flex-direction:column;gap:5px;min-width:0}
   .iw-wrap.med{grid-column:span 4}
   .iw{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#fff;color:#000;box-shadow:0 4px 16px rgba(0,0,0,.14);text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
@@ -2532,6 +2542,9 @@ lock.addEventListener('click', unlock);
 
 /* ═════════ Téléphone (façon iPhone) ═════════ */
 const phApp = (open, label, inner) => `<button class="app" data-open="${open}">${icw(inner)}<span class="lab">${esc(label)}</span></button>`;
+// dossier façon iPhone : un carré de mini-icônes qui s'ouvre en grand (test du 2026-12-29)
+const PH_FOLD = [['services', 'Services', () => iosIcon('services')], ['methode', 'Étapes', () => iosIcon('methode')], ['roster', 'Media kit', () => iosIcon('roster')], ['loc:marques', 'Références', () => iosIcon('marques')], ['histoire', 'Histoire', () => iosIcon('histoire')], ['agenda', 'Calendrier', () => calIcon()]];
+const phFold = (label, apps) => `<button class="app fold" data-fold="${esc(label)}"><span class="icw"><span class="fold-ic">${apps.map(a => `<i>${a[2]()}</i>`).join('')}</span></span><span class="lab">${esc(label)}</span></button>`;
 const phLink = (href, label, inner) => `<a class="app" href="${esc(href)}" target="_blank" rel="noopener">${icw(inner)}<span class="lab">${esc(label)}</span></a>`;
 const brandIco = n => `<span class="ico sq ${BRANDS[n].cls}">${BRANDS[n].mark}</span>`;
 const topCreators = [...CREATORS].sort((a, b) => K(b.fans) - K(a.fans));
@@ -2548,11 +2561,19 @@ const W_STATS = `<div class="iw-wrap med"><button class="iw iw-stocks" data-open
 const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>Créateur du moment</small><b></b><em></em></span></button><span class="wlabel">À la une</span></div>`;
 $('#phPages').innerHTML = [
   // page 1 dans l'ordre du parcours d'une marque (Marc, 2026-12-29) : qui, quels résultats, quoi, comment, puis le reste
-  W_AGENCE + W_PORTES + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Étapes', iosIcon('methode')) + phApp('roster', 'Media kit', iosIcon('roster')) + phApp('loc:marques', 'Références', iosIcon('marques')) + phApp('histoire', 'Histoire', iosIcon('histoire')) + phApp('agenda', 'Calendrier', calIcon()),
+  W_AGENCE + W_PORTES + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phFold('Creators', PH_FOLD) + phApp('agency', 'Agency', AG_ICO),
   W_PHOTO + CREATORS.map(c => phApp(c.id, c.name.split(' ')[0], `<img class="ico sq" src="${esc(c.icon)}" alt="" loading="lazy" decoding="async">`)).join(''),
 ].map(p => `<div class="ph-page">${p}</div>`).join('');
-$('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('agency', 'Agency', AG_ICO) + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram'));
+$('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin'));
 $('#phDots').innerHTML = '<i class="on"></i><i></i>';
+$('#phone').insertAdjacentHTML('beforeend', `<div class="ph-fold" id="phFold" hidden><b></b><div class="pf-grid">${PH_FOLD.map(a => phApp(a[0], a[1], a[2]())).join('')}</div></div>`);
+{ const pf = $('#phFold');
+  const shut = () => { pf.classList.remove('on'); setTimeout(() => { pf.hidden = true; }, 220); };
+  $('#phone').addEventListener('click', e => {
+    const f = e.target.closest('[data-fold]');
+    if (f) { pf.querySelector('b').textContent = 'TTP Creators'; pf.hidden = false; requestAnimationFrame(() => pf.classList.add('on')); return; }
+    if (e.target.closest('#phFold')) shut();
+  }); }
 $('#phSearchIc').innerHTML = ico('search');
 $('#phSearch').addEventListener('click', () => openSpot());
 $('#lkText').textContent = `Marque ou créateur : touchez « Entrer » pour découvrir TTP Creators et ses ${CREATORS.length} talents.`;

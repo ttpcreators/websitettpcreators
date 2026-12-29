@@ -304,3 +304,8 @@ Pour un envoi direct : créer un form sur formspree.io et renseigner l'URL.
 - Ancien site : branche `claude/agency-website-m3e282` (sa branche `backup-fond-blanc-v1` est
   une variante de l'ANCIEN site, sans intérêt pour le site actuel) ; copie locale dans
   `~/Claude/TTP SOCIETY/_ARCHIVE-anciennes-versions/`
+
+## TTP Agency et dossier iPhone (choix de Marc, 2026-12-29)
+
+- App « TTP Agency » : logo TTP en trait noir sur fond blanc (`AG_ICO`, le logo existant passé en noir en CSS), 2e icône du Dock et 4e app de la page 1 de l'iPhone. Marc veut qu'elle ouvre à terme un vrai site TTP Agency avec son Instagram ; en attendant, fenêtre `agency`.
+- iPhone, page 1 : une seule rangée, Talents, Résultats, le dossier « Creators » (`PH_FOLD`, `phFold`, `#phFold`) et Agency. Le dossier range Services, Étapes, Media kit, Références, Histoire, Calendrier. Sous les icônes : « Creators » et « Agency » (les noms complets se chevauchent).
