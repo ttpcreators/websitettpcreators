@@ -86,6 +86,7 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   Agence bordeaux (le même contenu que sur l'ordinateur, `AG_INNER`), puis deux petits widgets « Je suis une
   marque » (blanc) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
   en page 2 à la place du widget Résultats à barres (`W_STATS`, plus affiché : doublon avec Agence).
+- **Effet verre sur les icônes** (2026-12-29, Marc : « l'effet liquid glass d'Apple ») : liseré lumineux sur le bord (`.icw::before`, masque squircle évidé) et reflet en haut (`.icw::after`), Dock et iPhone, pas sur la corbeille.
 - **Icônes refaites d'après les images de Marc** (2026-12-29 : « je veux les mêmes ») : Contacts (anneau et silhouette gris, onglets gris/bleu/orange/vert), Numbers (vert vif, 4 barres blanches), Calendrier (bandeau rouge plus haut, chiffre fin), Mail (bleu foncé vers cyan, enveloppe blanche à traits bleus), Photos (8 pétales vifs), Instagram (dégradé jaune/rose/violet), LinkedIn. Toujours dessinées en code, aucune image Apple. WhatsApp demandé mais pas posé : aucun bouton du Dock n'ouvre WhatsApp.
 - **Icônes redessinées d'après macOS 26** (2026-12-20, Marc : « les mêmes qu'Apple ») : Contacts (disque gris,
   onglets bleu / orange / vert), Notes, Rappels (points à halo), Photos (8 pétales), Mail, Messages, et un
