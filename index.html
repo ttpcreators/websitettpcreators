@@ -1002,7 +1002,11 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   .ph-pages{touch-action:pan-x pan-y}
 }
 @media (max-width:720px) and (max-height:820px){
-  .ph-page{row-gap:12px;padding-top:4px}
+  .ph-page{row-gap:10px;padding-top:4px}
+  /* page 1 : les 8 apps doivent tenir sans être coupées (bug vu par Marc sur son iPhone, 2026-12-29) :
+     pas de nom sous les widgets (il est déjà écrit dedans) et tuiles un peu moins hautes */
+  .ph-page:first-child .wlabel{display:none}
+  .ph-page .iw.pw-t{aspect-ratio:auto;height:calc(2*var(--ic) + var(--hg) - 16px)}
   .iw-wrap.med .iw{height:calc(2*var(--ic) + var(--hg) - 30px)}
   .iw-agence{padding:10px 15px 8px;gap:4px}
   .ag-k b{font-size:22px}
