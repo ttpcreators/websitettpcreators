@@ -1837,7 +1837,7 @@ addEventListener('resize', () => {
 
 /* ═════════ Finder ═════════ */
 const F = { loc: 'talents', view: 'icons', q: '', back: [], fwd: [], sel: null, side: true };
-const LOCS = { talents: 'Talents', marques: 'Marques', documents: 'Documents', corbeille: 'Corbeille' };
+const LOCS = { talents: 'Talents', marques: 'Références', documents: 'Documents', corbeille: 'Corbeille' };
 const locName = l => l.startsWith('tag:') ? l.slice(4) : LOCS[l] || 'Talents';
 function finderHTML() {
   return `<div class="fd${F.side ? '' : ' noside'}">
@@ -1956,7 +1956,7 @@ function openFinderItem(id) {
 /* ═════════ Dossiers « vivants » (Talents, Marques, Documents) ═════════ */
 // Demande de Marc (2026-11-27, d'après une maquette repérée sur Pinterest) : on voit ce qu'il y a dans
 // le dossier avant de l'ouvrir (photos, logos, fichiers qui dépassent) + pastilles sur le devant.
-const FOLD_NAMES = { talents: 'Talents', marques: 'Marques', documents: 'Documents' };
+const FOLD_NAMES = { talents: 'Talents', marques: 'Références', documents: 'Documents' };
 function foldSub(k) {
   return k === 'talents' ? `${CREATORS.length} créateurs` : k === 'marques' ? `${MARQUES.length} marques` : `${DOCS.length} fichiers`;
 }
@@ -1987,7 +1987,7 @@ const desk = $('#desk');
 // doublon avec le dossier Documents et le Dock.
 const FILES = [
   // un seul dossier sur le bureau (Marc, 2026-12-29 : pas de doublons) : Talents = fichiers à droite + Dock, Documents = tout est dans le Dock
-  { id: 'loc:marques', label: 'Marques', fold: 'marques', type: 'Dossier', g: ['F', 0] },
+  { id: 'loc:marques', label: 'Références', fold: 'marques', type: 'Dossier', g: ['F', 0] },
   ...CREATORS.slice(0, 15).map((c, i) => ({ id: c.id, label: c.file, img: c.icon, type: 'Photo', g: ['P', i], ql: { title: c.name, img: c.photo, open: c.id } })),
 ];
 function gridPos(f, r) {
@@ -2094,11 +2094,11 @@ const DOCK = [
   { key: 'about', label: 'TTP Creators', html: icw('<img class="ico sq" src="assets/ttp-icon.png" alt="">'), run: () => openWin('about'), kinds: ['about'] },
   { key: 'finder', label: 'Talents', html: icw(iosIcon('talents')), run: () => openFinder('talents'), ids: ['finder'] },
   { key: 'services', label: 'Services', html: icw(iosIcon('services')), run: () => openWin('services'), ids: ['services'] },
-  { key: 'methode', label: 'Méthode', html: icw(iosIcon('methode')), run: () => openWin('methode'), ids: ['methode'] },
+  { key: 'methode', label: 'Comment ça marche', html: icw(iosIcon('methode')), run: () => openWin('methode'), ids: ['methode'] },
   { key: 'resultats', label: 'Résultats', html: icw(iosIcon('resultats')), run: () => openWin('resultats'), ids: ['resultats'] },
   { key: 'agenda', label: 'Calendrier', html: icw(calIconMac()), run: () => openWin('agenda'), ids: ['agenda'] },
   { key: 'histoire', label: 'Notre histoire', html: icw(iosIcon('histoire')), run: () => openWin('histoire'), ids: ['histoire'] },
-  { key: 'roster', label: 'Roster', html: icw(iosIcon('roster')), run: () => openWin('roster'), ids: ['roster'] },
+  { key: 'roster', label: 'Media kit', html: icw(iosIcon('roster')), run: () => openWin('roster'), ids: ['roster'] },
   { key: 'contact', label: 'Contact', html: icw(iosIcon('contact')), run: () => openWin('contact'), ids: ['contact'] },
   { key: 'instagram', label: 'Instagram', html: icw(`<span class="ico sq b-ig">${BRANDS.instagram.mark}</span>`), run: () => openUrl(IG_URL) },
   { key: 'linkedin', label: 'LinkedIn', html: icw(`<span class="ico sq b-li">${BRANDS.linkedin.mark}</span>`), run: () => openUrl(LI_URL) },
@@ -2291,7 +2291,7 @@ const agendaIndex = () => agUpcoming(8).map(e => ({ sec: 'Agenda', t: e.title, s
 const INDEX = [
   ...CREATORS.map(c => ({ sec: 'Talents', t: c.name, s: [c.niche, abo(c)].filter(Boolean).join(' · '), img: c.icon, a: () => openWin(c.id) })),
   ...DOCS.map(d => ({ sec: 'Documents', t: d.name, s: d.type, svg: d.icon, a: () => openWin(d.id) })),
-  ...Object.entries({ talents: 'Talents', marques: 'Marques', documents: 'Documents' }).map(([k, v]) => ({ sec: 'Dossiers', t: v, s: 'Dossier', svg: FOLDER, a: () => openFinder(k) })),
+  ...Object.entries({ talents: 'Talents', marques: 'Références', documents: 'Documents' }).map(([k, v]) => ({ sec: 'Dossiers', t: v, s: 'Dossier', svg: FOLDER, a: () => openFinder(k) })),
   ...MARQUES.map(b => ({ sec: 'Marques', t: b.n, s: avec(b.who) || 'Marque', logo: b.f, limg: b.img, lbg: b.bg, word: b.f || b.img ? null : b.n, a: () => quickLook(brandQL(b)) })),
   { sec: 'Actions', t: 'Nous écrire', s: MAIL, icon: 'mail', a: mail },
   { sec: 'Actions', t: 'Nous rejoindre', s: 'Candidature de créateur', icon: 'users', a: () => openWin('rejoindre') },
@@ -2474,12 +2474,12 @@ const W_NEXT = `<div class="iw-wrap med"><button class="iw iw-next" data-open="a
 const W_STATS = `<div class="iw-wrap med"><button class="iw iw-stocks" data-open="resultats">${[['Roster TTP', `${CREATORS.length} créateurs`, TOTAL], ['Instagram', `${nIG} créateurs`, NET.instagram], ['TikTok', `${nTT} créateurs`, NET.tiktok]].map(([l, s, v]) => `<span class="st-row"><span class="st-l"><b>${l}</b><small>${s}</small></span><span class="st-bar"><i style="width:${(v / TOTAL * 100).toFixed(0)}%"></i></span><span class="st-v">${fmtK(v)}</span></span>`).join('')}</button><span class="wlabel">Résultats</span></div>`;
 const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>À la une</small><b></b></span></button><span class="wlabel">À la une</span></div>`;
 $('#phPages').innerHTML = [
-  W_AGENCE + W_PORTES + phApp('agenda', 'Calendrier', calIcon()) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Méthode', iosIcon('methode')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('roster', 'Roster', iosIcon('roster')),
-  W_NEXT + phApp('loc:marques', 'Marques', iosIcon('marques')) + phApp('histoire', 'Histoire', iosIcon('histoire')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin')),
+  // page 1 dans l'ordre du parcours d'une marque (Marc, 2026-12-29) : qui, quels résultats, quoi, comment, puis le reste
+  W_AGENCE + W_PORTES + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Étapes', iosIcon('methode')) + phApp('roster', 'Media kit', iosIcon('roster')) + phApp('loc:marques', 'Références', iosIcon('marques')) + phApp('histoire', 'Histoire', iosIcon('histoire')) + phApp('agenda', 'Calendrier', calIcon()),
   W_PHOTO + CREATORS.map(c => phApp(c.id, c.name.split(' ')[0], `<img class="ico sq" src="${esc(c.icon)}" alt="" loading="lazy" decoding="async">`)).join(''),
 ].map(p => `<div class="ph-page">${p}</div>`).join('');
-$('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram'));
-$('#phDots').innerHTML = '<i class="on"></i><i></i><i></i>';
+$('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin'));
+$('#phDots').innerHTML = '<i class="on"></i><i></i>';
 $('#phSearchIc').innerHTML = ico('search');
 $('#phSearch').addEventListener('click', () => openSpot());
 $('#lkText').textContent = `Marque ou créateur : touchez « Entrer » pour découvrir TTP Creators et ses ${CREATORS.length} talents.`;
