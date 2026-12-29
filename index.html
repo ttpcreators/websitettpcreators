@@ -2585,6 +2585,22 @@ addEventListener('pointerup', e => {
   lock.style.transition = ''; lock.style.transform = '';
   if (dy < -40) unlock();
 });
+// écrans courts : l'espace libre sous les apps est réparti entre les lignes (Marc, 2026-12-29 : « trop serré »),
+// sans jamais dépasser l'écart normal des grands écrans ni faire déborder la page
+function fitRows() {
+  if (!isPhone()) return;
+  $$('.ph-page').forEach(pg => {
+    pg.style.rowGap = '';
+    const kids = [...pg.children]; if (!kids.length) return;
+    const cs = getComputedStyle(pg), base = parseFloat(cs.rowGap) || 0, max = Math.min(innerWidth * .052, 24);
+    const rc = kids.map(k => k.getBoundingClientRect()), rows = new Set(rc.map(r => Math.round(r.top))).size;
+    const free = pg.getBoundingClientRect().bottom - parseFloat(cs.paddingBottom) - Math.max(...rc.map(r => r.bottom)) - 14;
+    if (rows > 1 && free > 0 && base < max) pg.style.rowGap = Math.min(max, base + free / (rows - 1)).toFixed(1) + 'px';
+  });
+}
+addEventListener('resize', fitRows);
+addEventListener('load', fitRows);
+fitRows();
 // widget « À la une » : un créateur différent toutes les 6 secondes
 let featIdx = 0;
 function feature() {
