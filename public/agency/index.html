@@ -103,6 +103,9 @@ svg{display:block}
 .logos li{height:clamp(104px,15vh,150px);display:grid;place-items:center;border-bottom:1px solid var(--line)}
 .logos img{display:block;width:auto;height:auto;max-width:min(64%,170px);max-height:80px;opacity:.86;transition:opacity .3s}
 .logos li:hover img{opacity:1}
+.sites{list-style:none;margin:clamp(36px,6vh,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,110px);border-top:1px solid var(--line)}
+.sites .rw{border-top:0;border-bottom:1px solid var(--line)}
+.sites .rw small{width:200px;letter-spacing:.06em;text-transform:none;font-size:12px}
 
 /* phrase qui s'éclaire au défilement */
 .mani{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad)}
@@ -161,6 +164,8 @@ svg{display:block}
   .logos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
   .logos li{height:92px}
   .logos img{max-width:min(76%,96px);max-height:52px}
+  .sites{grid-template-columns:1fr;margin-top:28px}
+  .sites .rw small{width:100%}
   .rw{flex-wrap:wrap;gap:4px 16px;padding:16px 0}
   .rw small{width:100%}
   .rw span{font-size:1.05rem}
@@ -224,6 +229,7 @@ svg{display:block}
       <h2><span class="ln"><span>Un site clair,</span></span><span class="ln g"><span>sur chaque écran.</span></span></h2>
       <p class="lead">Un site vitrine ou une page de vente, pensé d'abord pour le téléphone.</p>
       <ul class="list"><li>Site vitrine <span>01</span></li><li>Page de vente <span>02</span></li><li>Référencement <span>03</span></li></ul>
+      <div class="btns"><a class="pill dark" href="#realisations">Voir les sites réalisés<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
     </section>
 
     <section class="chap" id="applications" data-rv data-step="4">
@@ -231,23 +237,30 @@ svg{display:block}
       <h2><span class="ln"><span>Une application</span></span><span class="ln g"><span>pour votre métier.</span></span></h2>
       <p class="lead">Une appli ou un outil interne, du premier écran à la mise en ligne.</p>
       <ul class="list"><li>iPhone et Android <span>01</span></li><li>Application web <span>02</span></li><li>Outils sur mesure <span>03</span></li></ul>
+      <div class="btns"><a class="pill dark" href="https://apps.apple.com/fr/app/rnds-chrono-boxe-combat/id6819875092" target="_blank" rel="noopener">RNDS sur l'App Store<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div>
     </section>
   </div>
 </div>
 
+<section class="refs" id="realisations" data-rv>
+  <p class="tag">Sites réalisés <i>/ 006</i></p>
+  <h2><span class="ln"><span>Des sites en ligne,</span></span><span class="ln g"><span>à visiter.</span></span></h2>
+  <ul class="rows sites"><li><a class="rw" href="https://maisonheurefrancaise.fr/" target="_blank" rel="noopener"><small>maisonheurefrancaise.fr</small><span>Maison Heure Française</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://rnds.app/fr/" target="_blank" rel="noopener"><small>rnds.app</small><span>RNDS</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://chenavard.fr/" target="_blank" rel="noopener"><small>chenavard.fr</small><span>Chenavard</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://ravy.fr/" target="_blank" rel="noopener"><small>ravy.fr</small><span>Ravy</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://www.nepsee.fr/" target="_blank" rel="noopener"><small>nepsee.fr</small><span>Nepsee</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://oxynstrips.com/" target="_blank" rel="noopener"><small>oxynstrips.com</small><span>Oxyn</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://www.gtcars-lyon.fr/" target="_blank" rel="noopener"><small>gtcars-lyon.fr</small><span>GT Cars Lyon</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li><li><a class="rw" href="https://parlyonimmobilier.fr/" target="_blank" rel="noopener"><small>parlyonimmobilier.fr</small><span>Parlyon Immobilier</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></li></ul>
+</section>
+
 <section class="refs" id="clients" data-rv>
-  <p class="tag">Clients <i>/ 006</i></p>
+  <p class="tag">Clients <i>/ 007</i></p>
   <h2><span class="ln"><span>Ils nous ont</span></span><span class="ln g"><span>fait confiance.</span></span></h2>
-  <ul class="logos"><li><img src="clients/le-club.webp" alt="Le Club by La Maison" width="488" height="436" loading="lazy"></li><li><img src="clients/chenavard.webp" alt="Chenavard" width="808" height="248" loading="lazy"></li><li><img src="clients/lm-horlogerie.webp" alt="LM Horlogerie" width="392" height="476" loading="lazy"></li><li><img src="clients/gt-cars-lyon.webp" alt="GT Cars Lyon" width="824" height="168" loading="lazy"></li><li><img src="clients/nepsee.webp" alt="Nepsee" width="568" height="400" loading="lazy"></li><li><img src="clients/parlyon.webp" alt="Parlyon" width="724" height="240" loading="lazy"></li><li><img src="clients/stade-metropolitain.webp" alt="Stade Métropolitain" width="312" height="564" loading="lazy"></li><li><img src="clients/ravy.webp" alt="Ravy" width="728" height="236" loading="lazy"></li><li><img src="clients/maison-heure-francaise.webp" alt="Maison Heure Française" width="372" height="288" loading="lazy"></li><li><img src="clients/a2-bar.webp" alt="A2 Bar" width="504" height="128" loading="lazy"></li><li><img src="clients/fazenda-architecture.webp" alt="Fazenda Architecture" width="676" height="564" loading="lazy"></li><li><img src="clients/merci-l-ami.webp" alt="Merci l'Ami" width="784" height="160" loading="lazy"></li><li><img src="clients/client-k.webp" alt="" width="408" height="660" loading="lazy"></li><li><img src="clients/client-losange.webp" alt="" width="412" height="476" loading="lazy"></li><li><img src="clients/client-r.webp" alt="" width="256" height="528" loading="lazy"></li></ul>
+  <ul class="logos"><li><img src="clients/le-club.webp" alt="Le Club by La Maison" width="488" height="436" loading="lazy"></li><li><img src="clients/chenavard.webp" alt="Chenavard" width="808" height="248" loading="lazy"></li><li><img src="clients/lm-horlogerie.webp" alt="LM Horlogerie" width="392" height="476" loading="lazy"></li><li><img src="clients/gt-cars-lyon.webp" alt="GT Cars Lyon" width="824" height="168" loading="lazy"></li><li><img src="clients/nepsee.webp" alt="Nepsee" width="568" height="400" loading="lazy"></li><li><img src="clients/parlyon.webp" alt="Parlyon" width="724" height="240" loading="lazy"></li><li><img src="clients/stade-metropolitain.webp" alt="Stade Métropolitain" width="312" height="564" loading="lazy"></li><li><img src="clients/ravy.webp" alt="Ravy" width="728" height="236" loading="lazy"></li><li><img src="clients/maison-heure-francaise.webp" alt="Maison Heure Française" width="372" height="288" loading="lazy"></li><li><img src="clients/a2-bar.webp" alt="A2 Bar" width="504" height="128" loading="lazy"></li><li><img src="clients/fazenda-architecture.webp" alt="Fazenda Architecture" width="676" height="564" loading="lazy"></li><li><img src="clients/merci-l-ami.webp" alt="Merci l'Ami" width="784" height="160" loading="lazy"></li><li><img src="clients/client-k.webp" alt="" width="408" height="660" loading="lazy"></li><li><img src="clients/oxyn.webp" alt="Oxyn" width="412" height="476" loading="lazy"></li><li><img src="clients/rnds.webp" alt="RNDS" width="256" height="528" loading="lazy"></li></ul>
 </section>
 
 <section class="mani" id="equipe">
-  <p class="tag">Une seule équipe <i>/ 007</i></p>
+  <p class="tag">Une seule équipe <i>/ 008</i></p>
   <p class="big" id="phrase">La stratégie, les contenus, le site et l'application, faits par la même équipe.</p>
 </section>
 
 <section class="end" id="contact" data-rv>
-  <p class="tag">Contact <i>/ 008</i></p>
+  <p class="tag">Contact <i>/ 009</i></p>
   <h2><span class="ln"><span>Parlons de</span></span><span class="ln g"><span>votre projet.</span></span></h2>
   <div class="rows">
     <a class="rw" href="mailto:partnerships@ttpcreators.pro?subject=Projet%20TTP%20Agency"><small>E-mail</small><span>partnerships@ttpcreators.pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
