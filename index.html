@@ -1903,7 +1903,7 @@ function renderFinder() {
   $$('[data-loc]', el).forEach(b => b.classList.toggle('on', b.dataset.loc === F.loc));
   el.querySelector('.fd-chips [data-loc].on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const body = el.querySelector('.fd-body');
-  if (F.loc === 'corbeille') body.innerHTML = '<div class="empty">La corbeille est vide</div>';
+  if (F.loc === 'corbeille') body.innerHTML = '<div class="empty">Rien à jeter : on garde tout le monde</div>';
   else if (!items.length) body.innerHTML = '<div class="empty">Aucun élément</div>';
   else if (F.view === 'list') {
     const cr = F.loc === 'talents' || F.loc.startsWith('tag:');
@@ -1986,9 +1986,8 @@ const desk = $('#desk');
 // 3 colonnes à droite). Le centre reste libre pour le widget. Pas de fichiers isolés : ils faisaient
 // doublon avec le dossier Documents et le Dock.
 const FILES = [
-  { id: 'loc:talents', label: 'Talents', fold: 'talents', type: 'Dossier', g: ['F', 0] },
-  { id: 'loc:marques', label: 'Marques', fold: 'marques', type: 'Dossier', g: ['F', 1] },
-  { id: 'loc:documents', label: 'Documents', fold: 'documents', type: 'Dossier', g: ['F', 2] },
+  // un seul dossier sur le bureau (Marc, 2026-12-29 : pas de doublons) : Talents = fichiers à droite + Dock, Documents = tout est dans le Dock
+  { id: 'loc:marques', label: 'Marques', fold: 'marques', type: 'Dossier', g: ['F', 0] },
   ...CREATORS.slice(0, 15).map((c, i) => ({ id: c.id, label: c.file, img: c.icon, type: 'Photo', g: ['P', i], ql: { title: c.name, img: c.photo, open: c.id } })),
 ];
 function gridPos(f, r) {
@@ -2099,9 +2098,8 @@ const DOCK = [
   { key: 'resultats', label: 'Résultats', html: icw(iosIcon('resultats')), run: () => openWin('resultats'), ids: ['resultats'] },
   { key: 'agenda', label: 'Calendrier', html: icw(calIconMac()), run: () => openWin('agenda'), ids: ['agenda'] },
   { key: 'histoire', label: 'Notre histoire', html: icw(iosIcon('histoire')), run: () => openWin('histoire'), ids: ['histoire'] },
-  { key: 'viewer', label: 'Visionneuse', html: icw(iosIcon('viewer')), run: () => { const v = [...wins.values()].filter(w => w.def.kind === 'viewer').sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0]; v && (v.state === 'min' ? restoreWin(v.id) : focusWin(v.id)); }, kinds: ['viewer'], dynamic: true },
+  { key: 'roster', label: 'Roster', html: icw(iosIcon('roster')), run: () => openWin('roster'), ids: ['roster'] },
   { key: 'contact', label: 'Contact', html: icw(iosIcon('contact')), run: () => openWin('contact'), ids: ['contact'] },
-  { key: 'rejoindre', label: 'Candidater (créateurs)', html: icw(iosIcon('rejoindre')), run: () => openWin('rejoindre'), ids: ['rejoindre'] },
   { key: 'instagram', label: 'Instagram', html: icw(`<span class="ico sq b-ig">${BRANDS.instagram.mark}</span>`), run: () => openUrl(IG_URL) },
   { key: 'linkedin', label: 'LinkedIn', html: icw(`<span class="ico sq b-li">${BRANDS.linkedin.mark}</span>`), run: () => openUrl(LI_URL) },
 ];
@@ -2476,8 +2474,8 @@ const W_NEXT = `<div class="iw-wrap med"><button class="iw iw-next" data-open="a
 const W_STATS = `<div class="iw-wrap med"><button class="iw iw-stocks" data-open="resultats">${[['Roster TTP', `${CREATORS.length} créateurs`, TOTAL], ['Instagram', `${nIG} créateurs`, NET.instagram], ['TikTok', `${nTT} créateurs`, NET.tiktok]].map(([l, s, v]) => `<span class="st-row"><span class="st-l"><b>${l}</b><small>${s}</small></span><span class="st-bar"><i style="width:${(v / TOTAL * 100).toFixed(0)}%"></i></span><span class="st-v">${fmtK(v)}</span></span>`).join('')}</button><span class="wlabel">Résultats</span></div>`;
 const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>À la une</small><b></b></span></button><span class="wlabel">À la une</span></div>`;
 $('#phPages').innerHTML = [
-  W_AGENCE + W_PORTES + phApp('agenda', 'Calendrier', calIcon()) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Méthode', iosIcon('methode')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('roster', 'Roster', iosIcon('roster')) + phApp('rejoindre', 'Candidater', iosIcon('rejoindre')),
-  W_FOLDS + W_NEXT + phApp('histoire', 'Histoire', iosIcon('histoire')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin')),
+  W_AGENCE + W_PORTES + phApp('agenda', 'Calendrier', calIcon()) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Méthode', iosIcon('methode')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('roster', 'Roster', iosIcon('roster')),
+  W_NEXT + phApp('loc:marques', 'Marques', iosIcon('marques')) + phApp('histoire', 'Histoire', iosIcon('histoire')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin')),
   W_PHOTO + CREATORS.map(c => phApp(c.id, c.name.split(' ')[0], `<img class="ico sq" src="${esc(c.icon)}" alt="" loading="lazy" decoding="async">`)).join(''),
 ].map(p => `<div class="ph-page">${p}</div>`).join('');
 $('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram'));
