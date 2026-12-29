@@ -104,6 +104,12 @@ svg{display:block}
 .logos img{display:block;width:auto;height:auto;max-width:min(64%,170px);max-height:80px;opacity:.86;transition:opacity .3s}
 .logos li:hover img{opacity:1}
 .refs .lead{margin-top:22px;max-width:52ch;font-size:clamp(1rem,1.25vw,1.2rem);color:#aaa7a1;line-height:1.5}
+.shots{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,20px)}
+.shots li{aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:#0d0d0d}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--out)}
+.shots li:hover img{transform:scale(1.03)}
+.shots .say{display:flex;align-items:flex-end;border:1px solid var(--line);padding:clamp(16px,1.8vw,28px)}
+.shots .say p{font-size:clamp(1rem,1.5vw,1.5rem);line-height:1.25;letter-spacing:-.02em;color:#c9c6c0}
 .works{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3.6vw,60px) clamp(20px,2.4vw,40px)}
 .card{display:block}
 .shot{display:block;aspect-ratio:8/5;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#0d0d0d}
@@ -142,9 +148,9 @@ svg{display:block}
   .js .ln>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--out)}
   .js .ln:nth-child(2)>span{transition-delay:.09s}
   .js .in .ln>span{transform:none}
-  .js [data-rv] .tag,.js [data-rv] .lead,.js [data-rv] .btns,.js [data-rv] .list,.js [data-rv] .rows,.js [data-rv] .logos,.js [data-rv] .works{opacity:0;filter:blur(8px);transition:opacity .9s var(--out) .25s,filter .9s var(--out) .25s}
+  .js [data-rv] .tag,.js [data-rv] .lead,.js [data-rv] .btns,.js [data-rv] .list,.js [data-rv] .rows,.js [data-rv] .logos,.js [data-rv] .works,.js [data-rv] .shots{opacity:0;filter:blur(8px);transition:opacity .9s var(--out) .25s,filter .9s var(--out) .25s}
   .js [data-rv] .tag{transition-delay:0s}
-  .js [data-rv].in :is(.tag,.lead,.btns,.list,.rows,.logos,.works){opacity:1;filter:none}
+  .js [data-rv].in :is(.tag,.lead,.btns,.list,.rows,.logos,.works,.shots){opacity:1;filter:none}
 }
 @media (prefers-reduced-motion:reduce){
   .spin{animation:none}
@@ -172,6 +178,7 @@ svg{display:block}
   .logos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
   .logos li{height:92px}
   .logos img{max-width:min(76%,96px);max-height:52px}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
   .works{grid-template-columns:1fr;margin-top:28px;gap:30px}
   .refs .lead{margin-top:14px;font-size:.95rem}
   .rw{flex-wrap:wrap;gap:4px 16px;padding:16px 0}
@@ -250,27 +257,33 @@ svg{display:block}
   </div>
 </div>
 
+<section class="refs" id="coulisses" data-rv>
+  <p class="tag">En coulisses <i>/ 006</i></p>
+  <h2><span class="ln"><span>Sur le plateau,</span></span><span class="ln g"><span>puis à l'écran.</span></span></h2>
+  <ul class="shots"><li><img src="coulisses/tournage-cameras.webp" alt="Deux caméras tenues à la main pendant un tournage en extérieur" width="900" height="1200" loading="lazy"></li><li><img src="coulisses/studio-fond-blanc.webp" alt="Séance photo en studio sur fond blanc" width="900" height="1200" loading="lazy"></li><li><img src="coulisses/retouche-ecran.webp" alt="Sélection et retouche des photos sur écran" width="900" height="1200" loading="lazy"></li><li><img src="coulisses/studio-fond-rouge.webp" alt="Préparation d'une prise de vue en studio sur fond rouge" width="900" height="1200" loading="lazy"></li><li><img src="coulisses/tournage-au-sol.webp" alt="Tournage en intérieur, caméra à l'épaule" width="900" height="1200" loading="lazy"></li><li><img src="coulisses/bureau-maquettes.webp" alt="Maquettes d'une identité de marque sur un bureau" width="900" height="1200" loading="lazy"></li><li><img src="coulisses/planche-de-marque.webp" alt="Planche d'identité de marque à l'écran" width="900" height="1200" loading="lazy"></li><li class="say"><p>Tournage, photo, retouche, montage, identité de marque : tout passe par notre équipe.</p></li></ul>
+</section>
+
 <section class="refs" id="realisations" data-rv>
-  <p class="tag">Sites réalisés <i>/ 006</i></p>
+  <p class="tag">Sites réalisés <i>/ 007</i></p>
   <h2><span class="ln"><span>Huit sites,</span></span><span class="ln g"><span>en ligne aujourd'hui.</span></span></h2>
   <p class="lead">Créés par TTP Agency. Cliquez sur une image pour visiter le site.</p>
   <ul class="works"><li><a class="card" href="https://maisonheurefrancaise.fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/maison-heure-francaise.webp" alt="Page d'accueil du site Maison Heure Française" width="1200" height="750" loading="lazy"></span><span class="cap"><b>Maison Heure Française</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Montres de luxe d'occasion · maisonheurefrancaise.fr</small></span></a></li><li><a class="card" href="https://rnds.app/fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/rnds.webp" alt="Page d'accueil du site RNDS" width="1200" height="750" loading="lazy"></span><span class="cap"><b>RNDS</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Application de sports de combat · rnds.app</small></span></a></li><li><a class="card" href="https://chenavard.fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/chenavard.webp" alt="Page d'accueil du site Chenavard" width="1200" height="750" loading="lazy"></span><span class="cap"><b>Chenavard</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Bar et restaurant · chenavard.fr</small></span></a></li><li><a class="card" href="https://ravy.fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/ravy.webp" alt="Page d'accueil du site Ravy" width="1200" height="750" loading="lazy"></span><span class="cap"><b>Ravy</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Logiciel pour la restauration · ravy.fr</small></span></a></li><li><a class="card" href="https://www.nepsee.fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/nepsee.webp" alt="Page d'accueil du site Nepsee" width="1200" height="750" loading="lazy"></span><span class="cap"><b>Nepsee</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Entreprise de nettoyage · nepsee.fr</small></span></a></li><li><a class="card" href="https://oxynstrips.com/" target="_blank" rel="noopener"><span class="shot"><img src="sites/oxyn.webp" alt="Page d'accueil du site Oxyn" width="1200" height="750" loading="lazy"></span><span class="cap"><b>Oxyn</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Bandelettes nasales pour le sport · oxynstrips.com</small></span></a></li><li><a class="card" href="https://www.gtcars-lyon.fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/gt-cars-lyon.webp" alt="Page d'accueil du site GT Cars Lyon" width="1200" height="750" loading="lazy"></span><span class="cap"><b>GT Cars Lyon</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Automobile · gtcars-lyon.fr</small></span></a></li><li><a class="card" href="https://parlyonimmobilier.fr/" target="_blank" rel="noopener"><span class="shot"><img src="sites/parlyon.webp" alt="Page d'accueil du site Parlyon Immobilier" width="1200" height="750" loading="lazy"></span><span class="cap"><b>Parlyon Immobilier</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg><small>Immobilier à Paris et Lyon · parlyonimmobilier.fr</small></span></a></li></ul>
 </section>
 
 <section class="refs" id="clients" data-rv>
-  <p class="tag">Clients <i>/ 007</i></p>
+  <p class="tag">Clients <i>/ 008</i></p>
   <h2><span class="ln"><span>Ils nous ont</span></span><span class="ln g"><span>fait confiance.</span></span></h2>
   <p class="lead">Plus de 8 ans de projets dans la restauration, l'horlogerie, l'automobile, l'immobilier et le sport.</p>
   <ul class="logos"><li><img src="clients/le-club.webp" alt="Le Club by La Maison" width="488" height="436" loading="lazy"></li><li><img src="clients/chenavard.webp" alt="Chenavard" width="808" height="248" loading="lazy"></li><li><img src="clients/lm-horlogerie.webp" alt="LM Horlogerie" width="392" height="476" loading="lazy"></li><li><img src="clients/gt-cars-lyon.webp" alt="GT Cars Lyon" width="824" height="168" loading="lazy"></li><li><img src="clients/nepsee.webp" alt="Nepsee" width="568" height="400" loading="lazy"></li><li><img src="clients/parlyon.webp" alt="Parlyon" width="724" height="240" loading="lazy"></li><li><img src="clients/stade-metropolitain.webp" alt="Stade Métropolitain" width="312" height="564" loading="lazy"></li><li><img src="clients/ravy.webp" alt="Ravy" width="728" height="236" loading="lazy"></li><li><img src="clients/maison-heure-francaise.webp" alt="Maison Heure Française" width="372" height="288" loading="lazy"></li><li><img src="clients/a2-bar.webp" alt="A2 Bar" width="504" height="128" loading="lazy"></li><li><img src="clients/fazenda-architecture.webp" alt="Fazenda Architecture" width="676" height="564" loading="lazy"></li><li><img src="clients/merci-l-ami.webp" alt="Merci l'Ami" width="784" height="160" loading="lazy"></li><li><img src="clients/client-k.webp" alt="" width="408" height="660" loading="lazy"></li><li><img src="clients/oxyn.webp" alt="Oxyn" width="412" height="476" loading="lazy"></li><li><img src="clients/rnds.webp" alt="RNDS" width="256" height="528" loading="lazy"></li></ul>
 </section>
 
 <section class="mani" id="equipe">
-  <p class="tag">Une seule équipe <i>/ 008</i></p>
+  <p class="tag">Une seule équipe <i>/ 009</i></p>
   <p class="big" id="phrase">Plus de 8 ans de métier. La stratégie, les contenus, le site et l'application, faits par la même équipe.</p>
 </section>
 
 <section class="end" id="contact" data-rv>
-  <p class="tag">Contact <i>/ 009</i></p>
+  <p class="tag">Contact <i>/ 010</i></p>
   <h2><span class="ln"><span>Parlons de</span></span><span class="ln g"><span>votre projet.</span></span></h2>
   <div class="rows">
     <a class="rw" href="mailto:partnerships@ttpcreators.pro?subject=Projet%20TTP%20Agency"><small>E-mail</small><span>partnerships@ttpcreators.pro</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
