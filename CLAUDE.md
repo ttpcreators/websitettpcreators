@@ -78,7 +78,7 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   créateurs, marques ; ouvre Résultats) et les 3 dossiers en ligne dessous (`gridPos()`). À droite, un fichier `.jpg`
   par créateur en grille de 3 colonnes (Marc a refusé 3 grands portraits tournants : « pourquoi que 3 »).
   Au centre, « trust the process. » dans le fond (`.wall::after`), tout en minuscules, en bordeaux très foncé
-  `#2b0406`, typo système grasse, lettres serrées (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « Talent managers & chefs de projet influence indépendants » (Marc, 2026-12-20 : ne plus dire « agence » ni « sport & lifestyle » dans l'accroche) et deux tuiles façon widget
+  `#2b0406`, typo système en graisse fine (300, lettres à -.055em) depuis le 2026-12-29 : Marc trouvait le gras « trop gras » (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « Talent managers & chefs de projet influence indépendants » (Marc, 2026-12-20 : ne plus dire « agence » ni « sport & lifestyle » dans l'accroche) et deux tuiles façon widget
   (`.dw-l` : blanc à texte bordeaux « Je suis une marque », bordeaux plein « Je suis créateur », trio « Blanc + bordeaux » choisi par Marc le 2026-12-27 ; couleurs du texte par `--wb` / `--wk`). Sous 1 180 px de large : pas de
   widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
   de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
