@@ -546,7 +546,7 @@ def write_sitemap(slugs, ugc=None):
     kits. Régénéré à chaque build (+ cron horaire) → toute nouvelle créatrice y entre
     toute seule. robots.txt le déclare sur https://ttpcreators.pro/sitemap.xml.
     """
-    urls = ["https://ttpcreators.pro/", "https://ttpcreators.pro/suite/",
+    urls = ["https://ttpcreators.pro/", "https://ttpcreators.pro/agency/", "https://ttpcreators.pro/suite/",
             "https://ttpcreators.pro/mentions-legales/", "https://ttpcreators.pro/confidentialite/",
             "https://ttpcreators.pro/conditions/"]
     urls += ["https://ttpcreators.pro/mediakit/%s/" % s for s in slugs]

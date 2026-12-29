@@ -289,8 +289,6 @@ html body .iw.pw-t .wx.avs em.p{display:inline}
 /* TTP Agency : le logo en trait noir sur fond blanc */
 .ico.ag-ico{position:relative;display:block;width:100%;height:100%;aspect-ratio:1;background:#fff;overflow:hidden}
 .ico.ag-ico img{position:absolute;left:50%;top:50%;width:auto;height:70%;max-width:none;transform:translate(-50%,-50%);filter:brightness(0);border-radius:0;box-shadow:none}
-.ag-cta{margin-top:22px}
-.ag-cta .pbtn{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:10px;font-size:14px;text-decoration:none}
 .aud h1{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
 .aud p{font-size:14px;line-height:1.5;color:var(--text-2)}
 .aud-steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin:2px 0}
@@ -1096,7 +1094,7 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   <h2>Ils ont travaillé avec nos créateurs</h2>
   <p data-texte="marques">Tesla, Ray-Ban, HP, Speedo, Palladium, Bumble, Magnum, Qonto, Nutripure, So Shape, Novoma, Airup, Altalanga, Andros, Banane de Guadeloupe &amp; Martinique, Carlsbourg, Cellublue, Certideal, Colombus, Conforama, Dovy Cuisines, Dulux Valentine, Easy Cooking, Édition point, Emma, Eno, Fabletics, Fitjeans, Flammarion, IKEA, Institut Esthederm, Jean Dubost, Jeunesse Dorée, Kenwood, Knorr, Kosbiotic, Kumali, L'Or Espresso, L'Oréal, Les Lunes, M&amp;M's, Maasmechelen Village, Marie Morin, Motelrock, Moulinex, Musea Lagree Studio, Nanou_thebrand, Nestlé, Onatera, Panda tea, Paramount, Prozis, Respire, Rétif, Robur, Saint Louis, Sephora, Shokz, Silikomart, Sol De Janeiro, St-Germain, Teveo, Typology, Ultraprenium, Victoria's Secret, Waynabox, Wecandoo, Wild, Wines Bordeaux, Wizbii.</p>
   <h2>Contact</h2>
-  <p><a href="mailto:partnerships@ttpcreators.pro">partnerships@ttpcreators.pro</a> · <a href="https://www.instagram.com/ttpcreators/">Instagram</a> · <a href="https://www.linkedin.com/company/ttp-creators/">LinkedIn</a> · <a href="/mediakit/agence/">Notre roster</a></p>
+  <p><a href="mailto:partnerships@ttpcreators.pro">partnerships@ttpcreators.pro</a> · <a href="https://www.instagram.com/ttpcreators/">Instagram</a> · <a href="https://www.linkedin.com/company/ttp-creators/">LinkedIn</a> · <a href="/agency/">TTP Agency</a> · <a href="/mediakit/agence/">Notre roster</a></p>
   <p>Tu es créateur et tu veux nous rejoindre ? Écris-nous à <a href="mailto:partnerships@ttpcreators.pro">partnerships@ttpcreators.pro</a> avec ton compte Instagram ou TikTok.</p>
   <p><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/conditions/">Conditions d'utilisation</a></p>
 </main>
@@ -1235,6 +1233,8 @@ const DATA = (() => { try { return JSON.parse(document.getElementById('ttp-data'
 const MAIL = 'partnerships@ttpcreators.pro';
 const KIT = 'https://ttpcreators.pro/mediakit/';
 const IG_URL = 'https://www.instagram.com/ttpcreators/';
+// TTP Agency : un site à part (public/agency/), ouvert dans le même onglet
+const AGENCY_URL = 'agency/';
 const LI_URL = 'https://www.linkedin.com/company/ttp-creators/';
 // photo réduite par Supabase (chemin dans le dossier avatars, ou adresse complète du stockage)
 // Toute autre valeur (adresse étrangère, guillemet, code) donne l'icône TTP.
@@ -1417,13 +1417,6 @@ function viewerHTML(c) {
 }
 const servicesHTML = () => `<div class="pdf"><div class="page"><p class="eyebrow">TTP Creators</p><h1>Services</h1><p class="lead">Une seule équipe, de la stratégie au contrat. Stratégie, production, négociation : tout se passe en interne.</p>${SERVICES.map((s, i) => `<div class="svc"><span class="n">0${i + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="chips">${s[2].map(t => `<span>${t}</span>`).join('')}</div></div></div>`).join('')}</div></div>`;
 const AG_ICO = '<span class="ico sq ag-ico"><img src="assets/logo-dark-256.webp" alt=""></span>';
-const AGENCY = [
-  ['Stratégie', 'On part de votre objectif et de vos clients : à qui parler, où, avec quel message.', ['Positionnement', 'Plan de communication', 'Ligne éditoriale']],
-  ['Communication digitale', 'Vos réseaux tenus chaque semaine, avec des contenus tournés et montés par nous.', ['Réseaux sociaux', 'Vidéo', 'Photo', 'Campagnes']],
-  ['Sites web', 'Un site rapide, clair sur téléphone, que vous modifiez sans nous appeler.', ['Site vitrine', 'Page de vente', 'Référencement']],
-  ['Applications', 'Une appli ou un outil interne construit pour votre métier, du premier écran à la mise en ligne.', ['iPhone & Android', 'Web app', 'Outils sur mesure']],
-];
-const agencyHTML = () => `<div class="pdf"><div class="page"><p class="eyebrow">TTP Agency</p><h1>Communication digitale</h1><p class="lead">Pour les entreprises et les marques : la stratégie, les contenus, le site et l'appli, faits par la même équipe.</p>${AGENCY.map((s, i) => `<div class="svc"><span class="n">0${i + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="chips">${s[2].map(t => `<span>${t}</span>`).join('')}</div></div></div>`).join('')}<p class="ag-cta"><a class="pbtn blue" href="mailto:${MAIL}?subject=${encodeURIComponent('Projet TTP Agency')}">Parler de votre projet</a></p></div></div>`;
 const methodeHTML = () => `<div class="doc"><h1>Trust The Process.</h1>${STEPS.map((s, i) => `<p><b>${i + 1}. ${s[0]}</b><br>${s[1]}</p>`).join('')}</div>`;
 const histoireHTML = () => `<div class="doc"><h1>Notre histoire</h1><p>Talent managers &amp; chefs de projet influence indépendants, entre Lyon et Genève. Un créateur n'est pas une audience : c'est une marque. On construit une identité qui dure, pas des pics de vues.</p><div class="team"><figure><img src="assets/about/marc.webp" alt=""><figcaption><b>Marc</b><span>Cofondateur</span></figcaption></figure><figure><img src="assets/about/gianni.webp" alt=""><figcaption><b>Gianni</b><span>Cofondateur</span></figcaption></figure></div><h2>2022 · TTP Agency</h2><p>Naissance de l'agence de communication : stratégie de marque, création et campagnes.</p><h2>Aujourd'hui · TTP Creators</h2><p>Le talent management comme évidence : les créateurs au cœur des marques.</p></div>`;
 // date du dernier relevé des données (bloc ttp-data, réécrit à chaque déploiement)
@@ -1675,7 +1668,6 @@ const APPN = { finder: 'Bureau', viewer: 'Visionneuse', pdf: 'Visionneuse', text
 const W = {
   about: () => ({ kind: 'about', title: 'À propos de TTP Creators', w: 300, h: 364, fixed: true, noMin: true, html: aboutHTML() }),
   services: () => ({ kind: 'pdf', title: 'Services.pdf', w: 580, h: 640, html: servicesHTML() }),
-  agency: () => ({ kind: 'pdf', title: 'TTP Agency.pdf', w: 580, h: 640, html: agencyHTML() }),
   methode: () => ({ kind: 'text', title: 'Méthode.txt', w: 480, h: 460, html: methodeHTML() }),
   histoire: () => ({ kind: 'text', title: 'Notre histoire', w: 540, h: 600, html: histoireHTML() }),
   resultats: () => ({ kind: 'sheet', title: 'Résultats', w: 820, h: 640, minW: 520, html: resultatsHTML(), after: countUp }),
@@ -2174,7 +2166,7 @@ const selectAll = () => { fileEls.forEach(({ f }) => dsel.add(f.id)); selDesk(nu
 /* ═════════ Dock ═════════ */
 const DOCK = [
   { key: 'about', label: 'TTP Creators', html: icw('<img class="ico sq" src="assets/ttp-icon.png" alt="">'), run: () => openWin('about'), kinds: ['about'] },
-  { key: 'agency', label: 'TTP Agency', html: icw(AG_ICO), run: () => openWin('agency'), ids: ['agency'] },
+  { key: 'agency', label: 'TTP Agency', html: icw(AG_ICO), run: () => { location.href = AGENCY_URL; } },
   { key: 'finder', label: 'Talents', html: icw(iosIcon('talents')), run: () => openFinder('talents'), ids: ['finder'] },
   { key: 'services', label: 'Services', html: icw(iosIcon('services')), run: () => openWin('services'), ids: ['services'] },
   { key: 'methode', label: 'Comment ça marche', html: icw(iosIcon('methode')), run: () => openWin('methode'), ids: ['methode'] },
@@ -2561,7 +2553,7 @@ const W_STATS = `<div class="iw-wrap med"><button class="iw iw-stocks" data-open
 const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>Créateur du moment</small><b></b><em></em></span></button><span class="wlabel">À la une</span></div>`;
 $('#phPages').innerHTML = [
   // page 1 dans l'ordre du parcours d'une marque (Marc, 2026-12-29) : qui, quels résultats, quoi, comment, puis le reste
-  W_AGENCE + W_PORTES + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phFold('Creators', PH_FOLD) + phApp('agency', 'Agency', AG_ICO),
+  W_AGENCE + W_PORTES + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phFold('Creators', PH_FOLD) + `<a class="app" href="${AGENCY_URL}">${icw(AG_ICO)}<span class="lab">Agency</span></a>`,
   W_PHOTO + CREATORS.map(c => phApp(c.id, c.name.split(' ')[0], `<img class="ico sq" src="${esc(c.icon)}" alt="" loading="lazy" decoding="async">`)).join(''),
 ].map(p => `<div class="ph-page">${p}</div>`).join('');
 $('#phDock').innerHTML = phApp('about', 'TTP', '<img class="ico sq" src="assets/ttp-icon.png" alt="">') + phApp('contact', 'Contact', iosIcon('contact')) + phLink(IG_URL, 'Instagram', brandIco('instagram')) + phLink(LI_URL, 'LinkedIn', brandIco('linkedin'));
@@ -2656,8 +2648,8 @@ tick(); setInterval(tick, 10000);
 // Plus d'écran verrouillé à l'arrivée (demande de Marc, 2026-12-02) : on arrive directement sur le
 // bureau / l'écran d'accueil. L'écran verrouillé reste accessible par le menu (Verrouiller l'écran).
 store.set('ttp-unlocked', '1');
-const ANCRES = { contact: 'contact', services: 'services', method: 'methode', methode: 'methode', agency: 'agency', agence: 'agency', roster: 'loc:talents', talents: 'loc:talents', marques: 'loc:marques', clients: 'loc:marques', resultats: 'resultats', stats: 'resultats', story: 'histoire', histoire: 'histoire', about: 'histoire', rejoindre: 'rejoindre', calendrier: 'agenda' };
-const ouvrirAncre = () => { const a = ANCRES[location.hash.slice(1).toLowerCase()]; if (a) { clearTimeout(typing); unlock(); openWin(a); } };
+const ANCRES = { contact: 'contact', services: 'services', method: 'methode', methode: 'methode', roster: 'loc:talents', talents: 'loc:talents', marques: 'loc:marques', clients: 'loc:marques', resultats: 'resultats', stats: 'resultats', story: 'histoire', histoire: 'histoire', about: 'histoire', rejoindre: 'rejoindre', calendrier: 'agenda' };
+const ouvrirAncre = () => { if (/^#(agency|agence)$/i.test(location.hash)) { location.replace(AGENCY_URL); return; } const a = ANCRES[location.hash.slice(1).toLowerCase()]; if (a) { clearTimeout(typing); unlock(); openWin(a); } };
 ouvrirAncre();
 addEventListener('hashchange', ouvrirAncre);
 })();
