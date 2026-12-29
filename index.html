@@ -232,6 +232,53 @@ body:not(.wall-light) .dw-t,body:not(.wall-light) .dw-s{color:rgba(255,255,255,.
 .mw-ag .row b{font-size:14px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 /* verre fumé sur les 3 widgets (Marc, 2026-12-29) : passe après les couleurs ci-dessus */
 body .mw.mw-ag,body .iw.mw-ag,body .dw-l button,body .dw-l button.alt,body .iw.pw-t,body .iw.pw-t.alt{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),rgba(38,38,44,.66);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);color:#fff;--wb:#fff;--wk:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.16),0 0 0 .5px rgba(0,0,0,.25),0 12px 32px rgba(0,0,0,.18)}
+/* Widgets blancs façon Apple (choix de Marc, 2026-12-29) : chiffres en blanc, logos des marques, visages des créateurs */
+.wx,.wbar{display:none}
+html body .mw.mw-ag .wbar,html body .iw.mw-ag .wbar,html body .dw-l button:not(.alt) .wbar,html body .iw.pw-t:not(.alt) .wbar,html body .dw-l button.alt .wbar,html body .iw.pw-t.alt .wbar{display:flex;gap:3px;height:6px;margin:auto 0}
+html body .mw.mw-ag .wbar i,html body .iw.mw-ag .wbar i,html body .dw-l button:not(.alt) .wbar i,html body .iw.pw-t:not(.alt) .wbar i,html body .dw-l button.alt .wbar i,html body .iw.pw-t.alt .wbar i{border-radius:3px;background:var(--wb)}
+html body .mw.mw-ag .wbar i+i,html body .iw.mw-ag .wbar i+i,html body .dw-l button:not(.alt) .wbar i+i,html body .iw.pw-t:not(.alt) .wbar i+i,html body .dw-l button.alt .wbar i+i,html body .iw.pw-t.alt .wbar i+i{opacity:.3}
+html body .mw.mw-ag .wx.avs,html body .iw.mw-ag .wx.avs,html body .dw-l button:not(.alt) .wx.avs,html body .iw.pw-t:not(.alt) .wx.avs,html body .dw-l button.alt .wx.avs,html body .iw.pw-t.alt .wx.avs{display:flex;align-items:center}
+html body .mw.mw-ag .wx.avs img,html body .iw.mw-ag .wx.avs img,html body .dw-l button:not(.alt) .wx.avs img,html body .iw.pw-t:not(.alt) .wx.avs img,html body .dw-l button.alt .wx.avs img,html body .iw.pw-t.alt .wx.avs img{width:30px;height:30px;border-radius:50%;object-fit:cover;margin-left:-8px;box-shadow:0 0 0 2px var(--wbg)}
+html body .mw.mw-ag .wx.avs img:first-child,html body .iw.mw-ag .wx.avs img:first-child,html body .dw-l button:not(.alt) .wx.avs img:first-child,html body .iw.pw-t:not(.alt) .wx.avs img:first-child,html body .dw-l button.alt .wx.avs img:first-child,html body .iw.pw-t.alt .wx.avs img:first-child{margin-left:0}
+html body .mw.mw-ag .wx.avs em,html body .iw.mw-ag .wx.avs em,html body .dw-l button:not(.alt) .wx.avs em,html body .iw.pw-t:not(.alt) .wx.avs em,html body .dw-l button.alt .wx.avs em,html body .iw.pw-t.alt .wx.avs em{font-style:normal;font-size:12px;font-weight:600;margin-left:7px;color:var(--wk)}
+html body .mw.mw-ag .wx.cnt,html body .iw.mw-ag .wx.cnt,html body .dw-l button:not(.alt) .wx.cnt,html body .iw.pw-t:not(.alt) .wx.cnt,html body .dw-l button.alt .wx.cnt,html body .iw.pw-t.alt .wx.cnt{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--wk)}
+html body .mw.mw-ag .wx.cnt b,html body .iw.mw-ag .wx.cnt b,html body .dw-l button:not(.alt) .wx.cnt b,html body .iw.pw-t:not(.alt) .wx.cnt b,html body .dw-l button.alt .wx.cnt b,html body .iw.pw-t.alt .wx.cnt b{font-size:30px;font-weight:300;letter-spacing:-1px;line-height:1;color:var(--wb)}
+html body .mw.mw-ag .r,html body .iw.mw-ag .r{color:var(--wk)}
+html body .mw.mw-ag .row span,html body .iw.mw-ag .row span{color:var(--wk)}
+html body .mw.mw-ag .r b,html body .iw.mw-ag .r b{color:var(--wb)}
+html body .mw.mw-ag .row b,html body .iw.mw-ag .row b{color:var(--wb)}
+html .iw-photo{--fbg:#fff;--ffg:#1d1d1f;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.13)}
+html body .mw.mw-ag .wx.lgs,html body .iw.mw-ag .wx.lgs,html body .dw-l button:not(.alt) .wx.lgs,html body .iw.pw-t:not(.alt) .wx.lgs,html body .dw-l button.alt .wx.lgs,html body .iw.pw-t.alt .wx.lgs{display:flex;align-items:center;gap:5px}
+html body .mw.mw-ag .wx.lgs i,html body .iw.mw-ag .wx.lgs i,html body .dw-l button:not(.alt) .wx.lgs i,html body .iw.pw-t:not(.alt) .wx.lgs i,html body .dw-l button.alt .wx.lgs i,html body .iw.pw-t.alt .wx.lgs i{width:30px;height:30px;border-radius:8px;background:#fff;padding:4px;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.08);flex:none}
+html body .mw.mw-ag .wx.lgs img,html body .iw.mw-ag .wx.lgs img,html body .dw-l button:not(.alt) .wx.lgs img,html body .iw.pw-t:not(.alt) .wx.lgs img,html body .dw-l button.alt .wx.lgs img,html body .iw.pw-t.alt .wx.lgs img{display:block;width:100%;height:100%;object-fit:contain}
+html body .mw.mw-ag .wx.lgs em,html body .iw.mw-ag .wx.lgs em,html body .dw-l button:not(.alt) .wx.lgs em,html body .iw.pw-t:not(.alt) .wx.lgs em,html body .dw-l button.alt .wx.lgs em,html body .iw.pw-t.alt .wx.lgs em{font-style:normal;font-size:12px;font-weight:600;margin-left:2px;color:var(--wk)}
+html body .wx.lgs em.p,html body .iw.pw-t .wx.lgs em.d,html body .iw.pw-t .wx.lgs i:nth-of-type(4){display:none}
+html body .iw.pw-t .wx.lgs em.p{display:inline}
+html body .dw-l button:not(.alt),html body .iw.pw-t:not(.alt){background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;color:#1d1d1f;--wbg:#fff;--wb:#1d1d1f;--wk:rgba(60,60,67,.62);box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.13),0 2px 6px rgba(0,0,0,.06)}
+html .iw-photo{--fbg:#fff;--ffg:#1d1d1f;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.13)}
+html body .dw-l button:not(.alt) .k,html body .iw.pw-t:not(.alt) .k{color:#007aff}
+html body .dw-l button:not(.alt) .k svg,html body .iw.pw-t:not(.alt) .k svg{stroke:#007aff}
+.ag-alt{display:none}
+html body .mw.mw-ag>.t,html body .iw.mw-ag>.t{display:none}
+html body .mw.mw-ag>.wbar,html body .iw.mw-ag>.wbar{display:none}
+html body .mw.mw-ag>.row,html body .iw.mw-ag>.row{display:none}
+html body .mw.mw-ag,html body .iw.mw-ag{background:#fff;color:#1d1d1f;--wbg:#fff;--wb:#1d1d1f;--wk:rgba(60,60,67,.62);box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.13),0 2px 6px rgba(0,0,0,.06)}
+html body .mw.mw-ag .ag-big,html body .iw.mw-ag .ag-big{display:flex;align-items:stretch;justify-content:space-between;gap:14px;flex:1;min-height:0}
+html body .mw.mw-ag .bl,html body .iw.mw-ag .bl{display:flex;flex-direction:column;justify-content:space-between}
+html body .mw.mw-ag .bl i,html body .iw.mw-ag .bl i{font-style:normal;font-size:12px;font-weight:600;color:#ff3b30}
+html body .mw.mw-ag .bl b,html body .iw.mw-ag .bl b{font-size:46px;font-weight:300;letter-spacing:-1.5px;line-height:1;color:#1d1d1f;font-variant-numeric:tabular-nums}
+html body .mw.mw-ag .bl span,html body .iw.mw-ag .bl span{font-size:12px;color:rgba(60,60,67,.62)}
+html body .mw.mw-ag .br,html body .iw.mw-ag .br{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-width:118px}
+html body .mw.mw-ag .br>span,html body .iw.mw-ag .br>span{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(60,60,67,.62)}
+html body .mw.mw-ag .br i,html body .iw.mw-ag .br i{width:8px;height:8px;border-radius:50%;flex:none}
+html body .mw.mw-ag .br b,html body .iw.mw-ag .br b{margin-left:auto;font-size:14px;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums}
+
+html body .dw-l button.alt,html body .iw.pw-t.alt{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;color:#1d1d1f;--wbg:#fff;--wb:#1d1d1f;--wk:rgba(60,60,67,.62);box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.13),0 2px 6px rgba(0,0,0,.06)}
+html body .dw-l button.alt .k,html body .iw.pw-t.alt .k{color:#ff2d55}
+html body .dw-l button.alt .k svg,html body .iw.pw-t.alt .k svg{stroke:#ff2d55}
+html body .wx.avs em.p,html body .iw.pw-t .wx.avs em.d,html body .iw.pw-t .wx.avs img:nth-of-type(n+5){display:none}
+html body .iw.pw-t .wx.avs em.p{display:inline}
+
 @media (max-width:1179px){.dwg-l{display:none}}
 @media (min-width:1180px){.dw-s{display:none}}
 @media (max-height:640px){.dw{display:none}}
@@ -789,11 +836,13 @@ body.fullscreen .dock{transform:translate(-50%,130%)}
   .st-bar{height:5px;border-radius:3px;background:#2c2c2e;overflow:hidden}
   .st-bar i{display:block;height:100%;border-radius:inherit;background:#30d158}
   .st-v{min-width:60px;padding:4px 7px;border-radius:7px;background:#30d158;color:#fff;font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-  .iw-photo{background:#2c2c2e!important}
-  .iw-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0;transition:opacity .45s}
-  .pf-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;display:flex;flex-direction:column}
-  .pf-cap small{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
-  .pf-cap b{font-size:17px;font-weight:700;letter-spacing:-.3px}
+  /* À la une : texte à gauche, photo entière à droite (plus de bandeau qui coupe la photo, plus de titre en double) */
+  .iw-photo{background:var(--fbg,#1c1c1e)!important;color:var(--ffg,#fff)}
+  .iw-photo img{position:absolute;top:0;right:0;bottom:0;width:46%;height:100%;object-fit:cover;object-position:center 18%;opacity:0;transition:opacity .45s}
+  .pf-cap{position:absolute;left:0;top:0;bottom:0;width:54%;padding:13px 12px 14px 15px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-width:0}
+  .pf-cap small{font-size:12px;font-weight:600;opacity:.6;margin-bottom:auto}
+  .pf-cap em{font-style:normal;font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-cap b{font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.12}
   .ph-bottom{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 10px 0}
   .ph-search,.ph-dots{height:30px;padding:0 13px;border-radius:15px;background:rgba(255,255,255,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;-webkit-tap-highlight-color:transparent}
   .ph-search .g{width:13px;height:13px;stroke-width:2.4}
@@ -1996,20 +2045,25 @@ function gridPos(f, r) {
   if (z === 'P') return [r.width - 116 - (2 - i % 3) * 100, 16 + Math.floor(i / 3) * 108];
   return r.width >= 1180 ? [20 + i * 110, 196] : [20, 16 + i * 138];
 }
+// contenu des deux tuiles : logos des marques clientes, visages des créateurs
+const WX_LOGOS = (() => { const pref = ['nestle', 'sephora', 'loreal', 'ikea', 'nutripure'], wl = MARQUES.filter(b => b.img); return [...pref.map(p => wl.find(b => cleMarque(b.n) === p)).filter(Boolean), ...wl].filter((b, i, a) => a.indexOf(b) === i).slice(0, 4); })();
+const WX_M = `<span class="wx lgs">${WX_LOGOS.map(b => `<i${b.bg ? ` style="background:${b.bg}"` : ''}><img src="${esc(b.img)}" alt="${esc(b.n)}"></i>`).join('')}<em class="d">+${MARQUES.length - WX_LOGOS.length}</em><em class="p">+${MARQUES.length - 3}</em></span>`;
+const WX_C = `<span class="wx avs">${CREATORS.slice(0, 5).map(c => `<img src="${esc(c.icon)}" alt="">`).join('')}<em class="d">+${Math.max(CREATORS.length - 5, 0)}</em><em class="p">+${Math.max(CREATORS.length - 4, 0)}</em></span>`;
 const fileEls = [];
 const dsel = new Set();
 // widget du bureau (ordinateur) : les deux portes d'entrée, toujours visibles
 const dw = document.createElement('div');
 dw.className = 'dw';
 const dwChev = '<svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>';
-dw.innerHTML = `<p class="dw-t">Talent managers &amp; chefs de projet influence indépendants</p><p class="dw-s">${CREATORS.length} créateurs suivis par ${fmtK(TOTAL)} d’abonnés</p><div class="dw-l"><button data-open="marque"><span class="k">Marques${dwChev}</span><span class="v"><b>Je suis une marque</b>Proposer une collab</span></button><button class="alt" data-open="createur"><span class="k">Créateurs${dwChev}</span><span class="v"><b>Je suis créateur</b>Candidater</span></button></div>`;
+dw.innerHTML = `<p class="dw-t">Talent managers &amp; chefs de projet influence indépendants</p><p class="dw-s">${CREATORS.length} créateurs suivis par ${fmtK(TOTAL)} d’abonnés</p><div class="dw-l"><button data-open="marque"><span class="k">Marques${dwChev}</span>${WX_M}<span class="v"><b>Je suis une marque</b>Proposer une collab</span></button><button class="alt" data-open="createur"><span class="k">Créateurs${dwChev}</span>${WX_C}<span class="v"><b>Je suis créateur</b>Candidater</span></button></div>`;
 desk.appendChild(dw);
 // Widgets du bureau façon Mac (Marc, 2026-12-20, d'après une photo de bureau qu'il aime) : à gauche le
 // widget Agence (noir uni, chiffres par réseau). À droite : un fichier .jpg par créateur, en grille
 // (Marc a refusé 3 grands portraits : on ne comprend pas pourquoi 3 seulement).
 const dwgL = document.createElement('div');
 dwgL.className = 'dwg dwg-l';
-const AG_INNER = `<span class="t"><span><small>TTP Creators</small><b>${fmtK(TOTAL)}</b></span><span class="r"><b>Abonnés cumulés</b>Lyon · Genève</span></span><span class="row">${[['Instagram', fmtK(NET.instagram)], ['TikTok', fmtK(NET.tiktok)], ['Créateurs', CREATORS.length], ['Marques', MARQUES.length]].map(([l, v]) => `<span>${l}<b>${v}</b></span>`).join('')}</span>`;
+const AG_ALT = `<span class="ag-alt ag-big"><span class="bl"><i>Abonnés cumulés</i><b>${fmtK(TOTAL)}</b><span>${CREATORS.length} créateurs · ${MARQUES.length} marques</span></span><span class="br"><span><i style="background:#ff375f"></i>Instagram<b>${fmtK(NET.instagram)}</b></span><span><i style="background:#32ade6"></i>TikTok<b>${fmtK(NET.tiktok)}</b></span></span></span>`;
+const AG_INNER = AG_ALT;
 dwgL.innerHTML = `<button class="mw mw-ag" data-open="resultats" aria-label="Nos résultats">${AG_INNER}</button>`;
 desk.appendChild(dwgL);
 function layoutDesk() {
@@ -2468,11 +2522,11 @@ const calEvRow = e => `<span class="cal-ev"><i style="background:${AG_COLORS[e.k
 // Page 1 de l'iPhone (Marc, 2026-12-20 : « logique, simple, réaliste d'un iPhone ») : qui est l'agence
 // (widget moyen), puis marque ou créateur (deux petits widgets), puis les apps. Mêmes tuiles que l'ordinateur.
 const W_AGENCE = `<div class="iw-wrap med"><button class="iw mw-ag" data-open="resultats" aria-label="Nos résultats">${AG_INNER}</button><span class="wlabel">TTP Creators</span></div>`;
-const W_PORTES = [['marque', '', 'Marques', 'Je suis une marque', 'Proposer une collab'], ['createur', ' alt', 'Créateurs', 'Je suis créateur', 'Candidater']].map(([id, cls, k, t, sub]) => `<div class="iw-wrap"><button class="iw pw-t${cls}" data-open="${id}"><span class="k">${k}${dwChev}</span><span class="v"><b>${t}</b>${sub}</span></button><span class="wlabel">${k}</span></div>`).join('');
+const W_PORTES = [['marque', '', 'Marques', 'Je suis une marque', 'Proposer une collab'], ['createur', ' alt', 'Créateurs', 'Je suis créateur', 'Candidater']].map(([id, cls, k, t, sub]) => `<div class="iw-wrap"><button class="iw pw-t${cls}" data-open="${id}"><span class="k">${k}${dwChev}</span>${id === 'marque' ? WX_M : WX_C}<span class="v"><b>${t}</b>${sub}</span></button><span class="wlabel">${k}</span></div>`).join('');
 const W_FOLDS = `<div class="iw-wrap med"><div class="iw iw-folds">${['talents', 'marques', 'documents'].map(k => `<button class="fb" data-open="loc:${k}">${folderHTML(k)}<b>${FOLD_NAMES[k]}</b><small>${foldSub(k)}</small></button>`).join('')}</div><span class="wlabel">Dossiers</span></div>`;
 const W_NEXT = `<div class="iw-wrap med"><button class="iw iw-next" data-open="agenda"><h3>À venir<small>Temps forts · réservations · sport</small></h3>${agUpcoming(3).map(calEvRow).join('')}</button><span class="wlabel">Calendrier</span></div>`;
 const W_STATS = `<div class="iw-wrap med"><button class="iw iw-stocks" data-open="resultats">${[['Roster TTP', `${CREATORS.length} créateurs`, TOTAL], ['Instagram', `${nIG} créateurs`, NET.instagram], ['TikTok', `${nTT} créateurs`, NET.tiktok]].map(([l, s, v]) => `<span class="st-row"><span class="st-l"><b>${l}</b><small>${s}</small></span><span class="st-bar"><i style="width:${(v / TOTAL * 100).toFixed(0)}%"></i></span><span class="st-v">${fmtK(v)}</span></span>`).join('')}</button><span class="wlabel">Résultats</span></div>`;
-const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>À la une</small><b></b></span></button><span class="wlabel">À la une</span></div>`;
+const W_PHOTO = `<div class="iw-wrap med"><button class="iw iw-photo" id="phFeat"><img alt="" decoding="async"><span class="pf-cap"><small>Créateur du moment</small><b></b><em></em></span></button><span class="wlabel">À la une</span></div>`;
 $('#phPages').innerHTML = [
   // page 1 dans l'ordre du parcours d'une marque (Marc, 2026-12-29) : qui, quels résultats, quoi, comment, puis le reste
   W_AGENCE + W_PORTES + phApp('loc:talents', 'Talents', iosIcon('talents')) + phApp('resultats', 'Résultats', iosIcon('resultats')) + phApp('services', 'Services', iosIcon('services')) + phApp('methode', 'Étapes', iosIcon('methode')) + phApp('roster', 'Media kit', iosIcon('roster')) + phApp('loc:marques', 'Références', iosIcon('marques')) + phApp('histoire', 'Histoire', iosIcon('histoire')) + phApp('agenda', 'Calendrier', calIcon()),
@@ -2531,7 +2585,7 @@ addEventListener('pointerup', e => {
 let featIdx = 0;
 function feature() {
   const b = $('#phFeat'), img = b.querySelector('img'), c = topCreators[featIdx++ % topCreators.length];
-  const swap = () => { img.onload = () => { img.style.opacity = 1; }; img.src = c.photo; b.dataset.open = c.id; b.querySelector('b').textContent = c.name; };
+  const swap = () => { img.onload = () => { img.style.opacity = 1; }; img.src = c.photo; b.dataset.open = c.id; b.querySelector('b').textContent = c.name; b.querySelector('em').textContent = abo(c); };
   if (img.getAttribute('src')) { img.style.opacity = 0; setTimeout(swap, 400); } else swap();
 }
 setInterval(() => { if (isPhone() && lock.classList.contains('out') && !document.body.classList.contains('app-open')) feature(); }, 6000);
