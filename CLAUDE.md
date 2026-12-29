@@ -63,6 +63,7 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   fenêtres `marque` et `createur` (3 étapes + boutons : voir les créateurs, roster PDF, proposer une collab /
   candidater, services, méthode). « Rejoindre » s'appelle **Candidater**. Page 1 iPhone : Calendrier,
   Services, Méthode, Résultats, Roster, Candidater (plus d'icône Marques : le dossier Marques suffit).
+- **Widgets en verre fumé** (2026-12-29, choix de Marc sur le fond blanc) : le widget Agence et les deux tuiles « marque » / « créateur » sont en verre gris sombre, texte blanc, ordinateur et iPhone (une seule règle `body .mw.mw-ag, …` après les styles `.mw-ag`). Les couleurs notées plus bas (bordeaux, blanc) sont l'ancien état, gardé dessous.
 - **Fond d'écran** (2026-12-20) : couleurs **unies** (`WALLS`), plus de dégradés « maillés » (Marc : « ça fait
   IA »). Par défaut **Blanc** pur (`#ffffff`, Marc le 2026-12-29 : il n'aimait pas le papier crème, « blanc mais + blanc ») ; aussi Papier (`#f1ede6`), Bordeaux et Encre. Sur un fond clair, la classe
   `body.wall-light` passe les textes (icônes, bureau, barre d'état, écran verrouillé) en encre. Pas de
