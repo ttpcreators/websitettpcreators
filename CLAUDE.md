@@ -81,7 +81,7 @@ déploiement met à jour le site public en ~1 minute. Agir en conséquence.
   `#2b0406`, typo système en graisse fine (300, lettres à -.055em) depuis le 2026-12-29 : Marc trouvait le gras « trop gras » (choix de Marc : pas de serif, pas de ton sur ton) puis la phrase « Talent managers & chefs de projet influence indépendants » (Marc, 2026-12-20 : ne plus dire « agence » ni « sport & lifestyle » dans l'accroche) et deux tuiles façon widget
   (`.dw-l` : blanc à texte bordeaux « Je suis une marque », bordeaux plein « Je suis créateur », trio « Blanc + bordeaux » choisi par Marc le 2026-12-27 ; couleurs du texte par `--wb` / `--wk`). Sous 1 180 px de large : pas de
   widget Agence, dossiers en colonne. Une icône déplacée à la main garde sa place (`f.free`). La notification
-  de bienvenue est retirée. **Dock aux mesures du Mac** : case de 62 px, icône à 81 %, ombre portée.
+  de bienvenue est retirée. **Dock aux mesures du Mac** (retouché le 2026-12-29, Marc : « ça fait encore trop IA ») : case de 56 px, icône à 84 %, barre en verre gris sans grande ombre portée (juste un filet), ombre courte sous chaque icône, reflet des icônes presque retiré, loupe de 56 à 86 px.
 - **Page 1 de l'iPhone réagencée** (2026-12-20, Marc : « logique, simple, réaliste d'un iPhone ») : widget moyen
   Agence bordeaux (le même contenu que sur l'ordinateur, `AG_INNER`), puis deux petits widgets « Je suis une
   marque » (blanc) et « Je suis créateur » (bordeaux) (`W_PORTES`), puis les 6 apps. Le widget Dossiers passe
