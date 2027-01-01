@@ -177,9 +177,15 @@
     });
     return out;
   }
-  function storageImg(path, w) {
-    return SB_URL + "/storage/v1/render/image/public/avatars/" + path.split("/").map(encodeURIComponent).join("/") + "?width=" + (w || 480) + "&quality=72";
-  }
+  // Images déjà réduites par le site à chaque mise en ligne (scripts/images_reduites.py). Jamais réduites par
+  // Supabase (« render/image ») : 100 images différentes par mois comprises, dépassé en janvier 2027.
+  // Image pas encore réduite (post tout neuf) : l'écoute ci-dessous remet l'originale.
+  function storageImg(path) { return "/images/560/avatars/" + path + ".webp"; }
+  function storageOriginal(path) { return SB_URL + "/storage/v1/object/public/avatars/" + path; }
+  document.addEventListener("error", function (e) {
+    var t = e.target, m = t && t.tagName === "IMG" && /\/images\/560\/avatars\/([A-Za-z0-9_.\/-]+)\.webp$/.exec(t.src);
+    if (m) t.src = storageOriginal(m[1]);
+  }, true);
 
   function normalize(row) {
     var mk = (row && row.mediakit) || {}, au = mk.audience || {};
@@ -348,7 +354,7 @@
     var anyPosts = accs.some(function (a) { return a.items.length; });
     var cards = accs.map(function (a) {
       var label = PLAT_LABEL[a.key];
-      var avatar = a.key === "tiktok" && a.avatar ? storageImg(a.avatar, 160) : data.photoUrl;
+      var avatar = a.key === "tiktok" && a.avatar ? storageOriginal(a.avatar) : data.photoUrl;
       var figs = [];
       if (isFinite(a.followers) && a.followers > 0) figs.push([compactTxt(a.followers), L("abonnés", "followers")]);
       if (a.key === "instagram" && isFinite(a.posts) && a.posts > 0) figs.push([compactTxt(a.posts), L("publications", "posts")]);
@@ -361,7 +367,7 @@
         "</div>" + (a.items.length ? "" : accEmpty(a, link, data.photos.hero || data.photoUrl)) + (a.items.length ? '<div class="acc-grid">' + a.items.map(function (it) {
           var v = num(it.views);
           return '<a class="acc-post" href="' + esc(it.url) + '" target="_blank" rel="noreferrer" aria-label="' + esc(label) + '">' +
-            '<img src="' + esc(storageImg(it.img, solo ? 420 : 360)) + '" alt="" loading="eager">' +
+            '<img src="' + esc(storageImg(it.img)) + '" alt="" loading="eager">' +
             (a.key === "tiktok" && isFinite(v) && v > 0 ? '<span class="acc-views tnum">' + esc(compactTxt(v)) + L(" vues", " views") + "</span>" : "") + "</a>";
         }).join("") + "</div>" : "") + "</div>";
     }).join("");

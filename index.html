@@ -1236,7 +1236,8 @@ const IG_URL = 'https://www.instagram.com/ttpcreators/';
 // TTP Agency : un site à part (public/agency/), ouvert dans le même onglet
 const AGENCY_URL = 'agency/';
 const LI_URL = 'https://www.linkedin.com/company/ttp-creators/';
-// photo réduite par Supabase (chemin dans le dossier avatars, ou adresse complète du stockage)
+// photo réduite par le site à chaque mise en ligne (scripts/images_reduites.py), jamais par Supabase (quota).
+// p : chemin dans le dossier avatars, ou adresse complète du stockage.
 // Toute autre valeur (adresse étrangère, guillemet, code) donne l'icône TTP.
 const STOCKAGE = 'https://zizvggziggswhrbuyhuo.supabase.co/storage/v1/object/public/';
 const thumb = (p, w = 560) => {
@@ -1244,9 +1245,13 @@ const thumb = (p, w = 560) => {
   const chemin = /^[A-Za-z0-9_./-]+$/.test(s) && !s.includes('..');
   const complet = s.startsWith(STOCKAGE) && /^[A-Za-z0-9_./%-]+$/.test(s.slice(STOCKAGE.length)) && !s.includes('..');
   if (!chemin && !complet) return 'assets/ttp-icon.png';
-  const u = complet ? s.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') : `https://zizvggziggswhrbuyhuo.supabase.co/storage/v1/render/image/public/avatars/${s}`;
-  return `${u}?width=${w}&resize=contain&quality=72`;
+  return `/images/${w <= 200 ? 200 : 560}/${complet ? s.slice(STOCKAGE.length) : `avatars/${s}`}.webp`;
 };
+// Image réduite absente (photo changée depuis la dernière mise en ligne) : l'originale prend le relais.
+document.addEventListener('error', e => {
+  const m = e.target?.tagName === 'IMG' && /\/images\/(?:200|560)\/([A-Za-z0-9_./%-]+)\.webp$/.exec(e.target.src);
+  if (m) e.target.src = STOCKAGE + m[1];
+}, true);
 // abonnés : 244510 → « 244,5 K », 1250000 → « 1,25 M »
 const kf = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' M' : (n / 1e3).toFixed(1).replace(/\.0$/, '').replace('.', ',') + ' K';
 // nom, compte, niche, media kit, photo, abonnés (tous réseaux), réseaux [réseau, abonnés, compte]
