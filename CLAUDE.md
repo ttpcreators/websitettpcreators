@@ -4,6 +4,13 @@ Site officiel de l'agence de talent management **TTP Creators** (Sport & Lifesty
 **En production sur https://ttpcreators.pro** — toute modification poussée sur la branche de
 déploiement met à jour le site public en ~1 minute. Agir en conséquence.
 
+## Images : jamais réduites par Supabase
+
+Ne jamais utiliser `/storage/v1/render/image/` : 100 images différentes par mois sont comprises, et les aperçus
+Instagram des media kits en montraient 204 en trois semaines (alerte du 1er janvier 2027). Le déploiement les
+réduit lui même (`scripts/images_reduites.py` → `/images/560/…webp` et `/images/200/…webp`), et la page remet
+l'originale si une image réduite manque.
+
 ## Accueil « Bureau » (en ligne depuis le 2026-11-27, choisi par Marc)
 
 - **`index.html` = tout l'accueil** : une page autonome (CSS et JavaScript dans le fichier, sans
@@ -142,7 +149,7 @@ npm run build      # tsc absent : vite build seul, dist/
 - `src/components/studio/` — **accueil « studio » 3D** (en ligne depuis 2026-11-11, validé par Marc
   et Gianni, inspiré de verasfawaz.com) : `Studio.jsx` (habillage HTML, mode zoom, jour/nuit, repli
   sans WebGL) + `Scene.jsx` (pièce, étagère, objets, caméra). Créateurs encadrés tirés en direct de
-  Supabase (`src/lib/useCreators.js`, photos réduites via `/storage/v1/render/image/…?width=560`,
+  Supabase (`src/lib/useCreators.js`, photos d'origine, jamais `/render/image/` (voir plus bas),
   ~40 Ko au lieu de 2-3 Mo) ; l'étagère avance d'un créateur toutes les 3 s en boucle. Clic télé →
   Services, carnet → Méthode, boîte « Partenaires » → logos. Objets réels = modèles Poly Haven CC0
   dans `public/assets/3d/` (voir `CREDITS.txt`, compressés gltf-transform WebP 512 + meshopt) ;

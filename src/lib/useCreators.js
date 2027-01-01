@@ -3,14 +3,8 @@ import { ROSTER_FALLBACK, asset } from '../data.js'
 import { fetchRoster, fetchMediakitSlugs } from './roster.js'
 import { titleCase, displayName } from './format.js'
 
-// Photo réduite par Supabase (WebP ~40 Ko au lieu de l'original de 2-3 Mo).
-// ⚠️ `resize=contain` obligatoire : sans lui, Supabase écrase la largeur et garde la
-// hauteur d'origine (photos étirées).
-// Les autres adresses (photos locales de repli) restent telles quelles.
-export function thumb(url, width = 640) {
-  if (!url || !url.includes('/storage/v1/object/public/')) return url
-  return `${url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/')}?width=${width}&resize=contain&quality=72`
-}
+// Jamais « render/image » de Supabase : 100 images par mois comprises (scripts/images_reduites.py).
+export const thumb = (url) => url
 
 // Créateurs du roster en direct (vue Supabase public_roster) + adresse de leur
 // media kit. Tant que le réseau n'a pas répondu (ou s'il échoue), la liste de
