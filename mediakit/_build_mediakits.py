@@ -523,6 +523,7 @@ def agency_shell(creators, agency=None, slugs=None, lang="fr"):
 <script>window.MK_AGENCY = {baked};</script>
 <script src="{up}../_assets/mk-i18n.js"></script>
 <script src="{up}../_assets/agence-editorial.js"></script>
+<script src="{up}../_assets/ouvertures.js" defer></script>
 </body>
 </html>
 """.format(lang="en" if en else "fr", theme=kit_theme_attr((agency or {}).get("theme")), desc=esc(desc), build=BUILD,
