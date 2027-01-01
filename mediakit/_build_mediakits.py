@@ -566,6 +566,30 @@ def write_sitemap(slugs, ugc=None):
     return len(urls)
 
 
+def redirections(kits):
+    """« /mediakit/ana/ » mène au media kit d'Ana quand son adresse est « anamilanovic » : un lien écrit de tête
+    donnait une page introuvable chez une marque (1er janv. 2027). Seulement si le prénom ne désigne qu'un créateur.
+    Le reste de l'adresse (« ?c=… », voir _assets/ouvertures.js) est gardé."""
+    prenoms = {}
+    for name, slug in kits:
+        prenoms.setdefault(slugify((name or "").split()[0] if (name or "").split() else ""), []).append(slug)
+    pris = set(s for _, s in kits) | {"agence"}
+    for p, slugs in prenoms.items():
+        if not p or len(slugs) != 1 or p in pris:
+            continue
+        for sous in ("", "en/"):
+            d = os.path.join(ROOT, p, sous)
+            os.makedirs(d, exist_ok=True)
+            vers = "/mediakit/%s/%s" % (slugs[0], sous)
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                f.write('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                        '<title>TTP Creators</title><link rel="canonical" href="https://ttpcreators.pro%s">'
+                        '<script>location.replace("%s"+location.search+location.hash)</script>'
+                        '<noscript><meta http-equiv="refresh" content="0;url=%s"></noscript></head>'
+                        '<body><a href="%s">Media kit</a></body></html>' % ("en" if sous else "fr", vers, vers, vers, vers))
+        print("  /mediakit/%s/ → /mediakit/%s/" % (p, slugs[0]))
+
+
 def main():
     creators = fetch_creators()
     used, out, ugc_out = set(), [], []
@@ -597,6 +621,8 @@ def main():
                 ugc_out.append(slug)
         except Exception as e:  # noqa: BLE001 — on loggue et on passe au suivant
             print("  ⚠ media kit ignoré pour %s : %s" % (c.get("name"), e))
+
+    redirections(out)
 
     # Deck AGENCE (tous les créateurs dans un seul media kit).
     agency = fetch_agency()
