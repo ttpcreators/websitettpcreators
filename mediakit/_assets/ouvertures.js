@@ -5,7 +5,7 @@
       personne qui l'a reçu. Après 5 secondes ET un vrai geste (un antivirus ouvre la page, il ne la lit
       pas), le code et le nom de la page partent. Le code est retiré de l'adresse : un lien recopié vers un
       collègue ne porte pas le nom d'un autre.
-   Jamais de cookie, d'adresse IP, d'appareil ni de page d'origine. « Ne pas me suivre » est respecté.
+   Jamais de cookie posé chez un visiteur, d'adresse IP, d'appareil ni de page d'origine. « Ne pas me suivre » est respecté.
    Information et refus : /confidentialite/#ouvertures. Règles : docs/suivi-liens.md de ttp-suite-react. */
 (function () {
   "use strict";
@@ -31,6 +31,8 @@
     if (interne) localStorage.setItem("ttp-maison", "1");
     else maison = localStorage.getItem("ttp-maison") === "1";
   } catch (e) {}
+  // Même repère, posé par TTP Suite (app.ttpcreators.pro) à chaque connexion.
+  if (/(?:^|; )ttp-maison=1(?:;|$)/.test(document.cookie)) maison = true;
 
   var nom = (window.MK || {}).name;
   var page = /^\/mediakit\/([a-z0-9-]{1,80})(?:\/ugc)?(?:\/en)?\/?(?:index\.html)?$/.exec(location.pathname);
