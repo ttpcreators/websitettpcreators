@@ -254,13 +254,13 @@ DottedGlobe (wireframe-dotted-globe), AiLoader.
   `:root[data-mk-theme="…"]` de `mediakit.css` (tokens uniquement, + `--canvas`,
   `--d1…--d6` pour l'anneau). L'attribut est baké sur `<html>` par `_build_mediakits.py` (PDF CI) puis
   ré-appliqué par les JS ; `?theme=<nom>` = aperçu. Toute couleur ajoutée doit passer par un token.
-- **Compteur anonyme des ouvertures** (2026-12-16, choix de Marc) : `mediakit/_assets/ouvertures.js`, sur
-  les kits créateurs (français, anglais, UGC). Après 5 s de page regardée, la base ajoute 1 au jour en
-  cours pour ce créateur (fonction SQL `mediakit_ouverture`, dépôt de l'app). Non comptés : visites depuis
-  l'app (`?interne=1`, retiré de l'adresse), aperçus, robots, rendu des PDF, « ne pas me suivre ». **Ne
-  jamais y ajouter d'information sur le visiteur ni de lien propre à une marque** : il faudrait alors son
-  accord (CNIL). Information : `/confidentialite/#ouvertures`, lien « Confidentialité » en bas de la
-  page Contact, à l'écran seulement.
+- **Ouvertures des media kits** : `mediakit/_assets/ouvertures.js`, sur les kits créateurs (français, anglais, UGC) et
+  celui de l'agence. Deux comptes séparés. (1) Sans nom (Marc, 2026-12-16) : après 5 s de page regardée, +1 pour ce
+  créateur et ce jour (`mediakit_ouverture`). (2) Par contact (Gianni et Marc, 2027-01-01) : un lien envoyé par mail
+  porte un code (`?c=`), retiré de l'adresse à l'arrivée ; après 5 s et un vrai geste, le code, la page et la date sont
+  notés (`lien_ouvert`). Jamais de cookie chez un visiteur, d'adresse IP ni d'appareil. Non comptés : visites depuis l'app (`?interne=1`)
+  et navigateurs connectés à TTP Suite (cookie `ttp-maison`, posé par l'app), aperçus, robots, rendu des PDF, « ne pas me suivre ». Information
+  : `/confidentialite/#ouvertures` ; refus par mail. Règles : `docs/suivi-liens.md` du dépôt de l'app.
 - **Version anglaise des media kits** (depuis 2026-10-07) : chaque kit existe aussi en anglais à
   `/mediakit/<slug>/en/` (deck agence : `/mediakit/agence/en/`), généré par `_build_mediakits.py`
   (`<html lang="en">`, hreflang, sélecteur FR / EN en bas à gauche, PDF + carte d'aperçu propres).
