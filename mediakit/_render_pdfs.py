@@ -49,9 +49,17 @@ def serve():
     HTTPServer(("127.0.0.1", PORT), handler).serve_forever()
 
 
+def kits(*chemin):
+    """Les vraies pages, sans les redirections par prénom (« /ana/ », _build_mediakits.py)."""
+    for p in sorted(glob.glob(os.path.join(MK, *chemin, "index.html"))):
+        with open(p, encoding="utf-8") as f:
+            if "location.replace(" not in f.read(600):
+                yield p
+
+
 def slugs():
     out = []
-    for p in sorted(glob.glob(os.path.join(MK, "*", "index.html"))):
+    for p in kits("*"):
         slug = os.path.basename(os.path.dirname(p))
         if slug != "_assets":
             out.append(slug)
@@ -61,7 +69,7 @@ def slugs():
 def ugc_slugs():
     """Créateurs ayant une page UGC (mediakit/<slug>/ugc/index.html)."""
     out = []
-    for p in sorted(glob.glob(os.path.join(MK, "*", "ugc", "index.html"))):
+    for p in kits("*", "ugc"):
         out.append(os.path.basename(os.path.dirname(os.path.dirname(p))))
     return out
 
@@ -69,7 +77,7 @@ def ugc_slugs():
 def en_slugs():
     """Pages ayant leur version anglaise (mediakit/<slug>/en/index.html, agence comprise)."""
     out = []
-    for p in sorted(glob.glob(os.path.join(MK, "*", "en", "index.html"))):
+    for p in kits("*", "en"):
         out.append(os.path.basename(os.path.dirname(os.path.dirname(p))))
     return out
 
